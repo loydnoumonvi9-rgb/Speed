@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speed - Courses à crédit</title>
+<meta name="theme-color" content="#0057D9">
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#f4f7ff;color:#111}
+header{background:#0057D9;color:#fff;padding:22px;text-align:center}header b{font-size:38px}header span{color:#FFD400}
+main{max-width:520px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px #0002}
+input,select,button{width:100%;padding:14px;margin:7px 0;border-radius:12px;border:1px solid #ccc;font-size:16px}
+button{background:#0057D9;color:#fff;border:0;font-weight:bold;cursor:pointer}.yellow{background:#FFD400;color:#111}.black{background:#111}.light{background:#eaf1ff;color:#0057D9}
+.hidden{display:none}.badge{background:#FFD400;padding:4px 9px;border-radius:20px;font-size:13px;font-weight:bold}
+small{color:#555}.row{display:flex;gap:8px}.row button{flex:1}
+</style></head><body>
+<header><b>SPEED<span>.</span></b><div>Vos courses à crédit - Cycle 28 jours</div></header>
+<main>
+<section id="auth" class="card">
+<h2>Connexion</h2>
+<input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Mot de passe">
+<button onclick="login()">Se connecter</button>
+<button class="light" onclick="resetPass()">Mot de passe oublié</button>
+<button class="yellow" onclick="show('register')">Créer un compte</button>
+<p id="msg"></p>
+</section>
+
+<section id="register" class="card hidden">
+<h2>Inscription <span class="badge" id="stepLabel">Étape 1/3</span></h2>
+<div id="step1">
+<input id="rNom" placeholder="Nom et prénom"><input id="rTel" placeholder="Téléphone +228...">
+<select id="rRole"><option value="particulier">Particulier</option><option value="champion">Champion</option></select>
+<select id="rVehicule"><option value="">Véhicule si champion</option><option value="moto">Moto</option><option value="voiture">Voiture</option></select>
+<button onclick="step(2)">Continuer</button>
+</div>
+<div id="step2" class="hidden">
+<input id="rEmail" type="email" placeholder="Email"><input id="rPass" type="password" placeholder="Mot de passe (6 caractères min)">
+<input id="rQuartier" placeholder="Quartier à Lomé">
+<button onclick="step(3)">Continuer</button><button class="light" onclick="step(1)">Retour</button>
+</div>
+<div id="step3" class="hidden">
+<p><b>Documents de preuve</b><br><small>Choisis les fichiers. En v1, seuls les noms sont enregistrés, l'envoi Cloudinary sera branché ensuite.</small></p>
+<label>Carte d'identité<input id="docId" type="file" accept="image/*,.pdf"></label>
+<label>Bulletin de paye<input id="docPaie" type="file" accept="image/*,.pdf"></label>
+<label>Facture CEET / Eau<input id="docFacture" type="file" accept="image/*,.pdf"></label>
+<button class="yellow" onclick="register()">Envoyer pour validation</button>
+<button class="light" onclick="step(2)">Retour</button>
+</div>
+<button class="black" onclick="show('auth')">Retour connexion</button>
+</section>
+
+<section id="app" class="hidden">
+<div class="card"><h2 id="hello"></h2><p id="infos"></p>
+<button class="black" onclick="logout()">Déconnexion</button></div>
+
+<div id="clientBox" class="card hidden"><h3>Commander une course</h3>
+<select id="type"><option value="moto">Moto - 50F/km</option><option value="voiture">Voiture - 100F/km puis 75F</option></select>
+<input id="depart" placeholder="Départ"><input id="arrivee" placeholder="Arrivée">
+<input id="km" type="number" step="0.1" placeholder="Distance en km" oninput="calc()">
+<p id="prix"></p><button class="yellow" onclick="commander()">Commander à crédit</button></div>
+
+<div id="adminBox" class="card hidden"><h3>Admin Speed</h3>
+<h4>Utilisateurs en attente</h4><div id="attente"></div>
+<h4>Créer une entreprise</h4>
+<input id="entNom" placeholder="Nom entreprise"><input id="entEmail" placeholder="Email entreprise">
+<input id="entTel" placeholder="Téléphone"><input id="entPlafond" type="number" placeholder="Plafond 28 jours (ex: 400000)">
+<button onclick="creerEntreprise()">Créer l'entreprise</button><div id="entreprises"></div></div>
+
+<div class="card"><h3>Mes courses</h3><div id="courses"></div></div>
+</section>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyDZwcwkZesnS3rZ8tFvExyQP3OjCaw9STM",authDomain:"speed-15ad3.firebaseapp.com",projectId:"speed-15ad3",storageBucket:"speed-15ad3.firebasestorage.app",messagingSenderId:"720332833480",appId:"1:720332833480:web:fea20579ed277d15825bfd"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore();let me=null,myId=null;
+const $=id=>document.getElementById(id);
+function show(id){['auth','register','app'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden')}
+function step(n){[1,2,3].forEach(x=>$('step'+x).classList.add('hidden'));$('step'+n).classList.remove('hidden');$('stepLabel').textContent='Étape '+n+'/3'}
+function prixCourse(type,km){return type==='moto'?Math.round(km*50):Math.round(Math.min(km,10)*100+Math.max(km-10,0)*75)}
+function commission(type,km){return Math.round(km*(type==='moto'?10:15))}
+function calc(){let km=parseFloat($('km').value)||0;$('prix').innerHTML=km?`Prix à crédit : <b>${prixCourse($('type').value,km)} F</b>`:''}
+async function login(){try{await auth.signInWithEmailAndPassword($('email').value,$('pass').value)}catch(e){$('msg').textContent=e.message}}
+async function resetPass(){if(!$('email').value)return alert('Écris ton email');await auth.sendPasswordResetEmail($('email').value);alert('Email de réinitialisation envoyé')}
+async function register(){
+ try{
+  const cred=await auth.createUserWithEmailAndPassword($('rEmail').value,$('rPass').value);
+  await db.collection('users').doc(cred.user.uid).set({
+   nom:$('rNom').value,telephone:$('rTel').value,email:$('rEmail').value,quartier:$('rQuartier').value,
+   role:$('rRole').value,typeVehicule:$('rVehicule').value||null,statut:'en_attente',
+   depot:0,plafond:0,detteCycle:0,entrepriseId:null,
+   documents:{identite:$('docId').files[0]?.name||'',bulletinPaie:$('docPaie').files[0]?.name||'',facture:$('docFacture').files[0]?.name||''},
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  alert('Compte créé. En attente de validation par Admin Speed.');
+ }catch(e){alert(e.message)}
+}
+function logout(){auth.signOut();location.reload()}
+auth.onAuthStateChanged(async user=>{
+ if(!user)return show('auth');myId=user.uid;
+ const doc=await db.collection('users').doc(myId).get();
+ if(!doc.exists)return alert('Profil introuvable dans users');
+ me=doc.data();show('app');
+ $('hello').textContent='Bonjour '+me.nom;
+ $('infos').innerHTML=`Rôle : <b>${me.role}</b> | Statut : <b>${me.statut}</b><br>Plafond : <b>${me.plafond||0} F</b>`;
+ if(me.statut!=='valide'){$('infos').innerHTML+='<br><span class="badge">En attente de validation Admin</span>';return}
+ if(me.role==='particulier'||me.role==='employe')$('clientBox').classList.remove('hidden');
+ if(me.role==='admin'){ $('adminBox').classList.remove('hidden');chargerAdmin(); }
+ chargerCourses();
+});
+async function commander(){
+ let km=parseFloat($('km').value);if(!km||!$('depart').value||!$('arrivee').value)return alert('Remplis départ, arrivée et km');
+ let prix=prixCourse($('type').value,km),com=commission($('type').value,km);
+ await db.collection('courses').add({clientId:myId,championId:null,entrepriseId:me.entrepriseId||null,
+ type:$('type').value,depart:$('depart').value,arrivee:$('arrivee').value,km,prix,commission:com,gainChampion:prix-com,
+ statut:'en_attente',valideClient:false,valideChampion:false,cycleId:'cycle-actuel',
+ createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+ alert('Course commandée : '+prix+' F à crédit');chargerCourses();
+}
+async function chargerCourses(){
+ let snap=await db.collection('courses').orderBy('createdAt','desc').limit(50).get(),html='',total=0;
+ snap.forEach(d=>{let c=d.data();
+  if(me.role!=='admin'&&c.clientId!==myId&&c.championId!==myId&&!(me.role==='champion'&&c.statut==='en_attente'))return;
+  if(c.clientId===myId&&c.statut==='validee')total+=c.prix;
+  html+=`<div class="card"><b>${c.depart} → ${c.arrivee}</b><br>${c.type} - ${c.km} km - <b>${c.prix} F</b><br>Statut : ${c.statut}
+  <div class="row">
+  ${me.role==='champion'&&c.statut==='en_attente'?`<button onclick="actionCourse('${d.id}','acceptee')">Accepter</button>`:''}
+  ${c.championId===myId&&c.statut==='acceptee'?`<button onclick="valider('${d.id}','champion')">Valider fin</button>`:''}
+  ${c.clientId===myId&&c.statut==='acceptee'?`<button class="yellow" onclick="valider('${d.id}','client')">Valider course</button>`:''}
+  </div></div>`});
+ $('courses').innerHTML=(total?`<p><b>Dette validée du cycle : ${total} F / ${me.plafond||0} F</b></p>`:'')+(html||'Aucune course');
+}
+async function actionCourse(id,statut){await db.collection('courses').doc(id).update({statut,championId:myId});chargerCourses()}
+async function valider(id,qui){
+ let ref=db.collection('courses').doc(id),c=(await ref.get()).data();
+ let maj=qui==='client'?{valideClient:true}:{valideChampion:true};
+ let vc=qui==='client'?true:c.valideClient, vh=qui==='champion'?true:c.valideChampion;
+ if(vc&&vh)maj.statut='validee';
+ await ref.update(maj);alert(vc&&vh?'Course validée par les deux. Ajoutée au compte.':'Validation enregistrée, en attente de l’autre.');chargerCourses();
+}
+async function chargerAdmin(){
+ let snap=await db.collection('users').where('statut','==','en_attente').get(),html='';
+ snap.forEach(d=>{let u=d.data();if(d.id==='modele')return;
+  html+=`<div class="card"><b>${u.nom}</b> - ${u.role}<br>${u.telephone} - ${u.email}<br>
+  <small>Docs : ${u.documents?.identite||''} / ${u.documents?.bulletinPaie||''} / ${u.documents?.facture||''}</small>
+  <div class="row"><button onclick="validerUser('${d.id}')">Valider</button>
+  <button class="black" onclick="bloquerUser('${d.id}')">Refuser</button></div></div>`});
+ $('attente').innerHTML=html||'Personne en attente';
+ let ent=await db.collection('entreprises').get(),eh='';
+ ent.forEach(d=>{if(d.id!=='modele')eh+=`<p><b>${d.data().nom}</b> - Plafond ${d.data().plafond} F</p>`});
+ $('entreprises').innerHTML=eh;
+}
+async function validerUser(id){
+ let depot=parseInt(prompt('Dépôt du client en F ? Ex: 10000','10000'))||0;
+ await db.collection('users').doc(id).update({statut:'valide',depot,plafond:depot*2});
+ alert('Validé. Plafond = '+(depot*2)+' F');chargerAdmin();
+}
+async function bloquerUser(id){await db.collection('users').doc(id).update({statut:'bloque'});chargerAdmin()}
+async function creerEntreprise(){
+ await db.collection('entreprises').add({nom:$('entNom').value,email:$('entEmail').value,telephone:$('entTel').value,
+ plafond:parseInt($('entPlafond').value)||0,detteCycle:0,statut:'valide',
+ createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+ alert('Entreprise créée');chargerAdmin();
+}
+</script></body></html>
