@@ -11,11 +11,11 @@
   <style>
     :root {
       --navy: #0b1f5c;
-      --navy-2: #0f2c7e;
+      --navy-2: #122d82;
       --blue: #1d63ff;
       --yellow: #ffd000;
-      --yellow-soft: #fff6cc;
-      --bg: #f6f8fc;
+      --yellow-soft: #fff7d1;
+      --bg: #f4f6fb;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
@@ -44,8 +44,9 @@
       margin: 0 auto;
       background: var(--bg);
       position: relative;
-      padding-bottom: 84px;
+      padding-bottom: 80px;
     }
+    .app-shell.public-mode { padding-bottom: 0; }
     .view { display: none; padding: 16px 16px 24px; animation: fadeIn 0.22s ease; }
     .view.active { display: block; }
     .view.no-pad { padding: 0; }
@@ -56,41 +57,47 @@
       padding: 12px 16px; background: var(--card); border-bottom: 1px solid var(--border);
       position: sticky; top: 0; z-index: 30;
     }
-    .brand-logo { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 22px; color: var(--navy); letter-spacing: -0.5px; }
+    .brand-logo { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 21px; color: var(--navy); letter-spacing: -0.4px; }
     .brand-logo span { color: var(--yellow); text-shadow: 0 1px 0 var(--navy); }
-    .brand-pill { font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: var(--navy); color: var(--yellow); }
+    .brand-pill { font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--navy); color: var(--yellow); letter-spacing: 0.4px; }
     .icon-btn {
-      width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border);
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
       background: var(--card); color: var(--navy); display: grid; place-items: center; cursor: pointer; font-weight: 800;
     }
 
     .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r); padding: 16px; box-shadow: var(--shadow); margin-bottom: 12px; }
     .card-navy { background: linear-gradient(135deg, var(--navy), var(--blue)); color: #fff; border: none; }
-    .section-title { font-size: 22px; font-weight: 900; color: var(--navy); margin-bottom: 4px; position: relative; display: inline-block; }
-    .section-title::after { content: ""; display: block; width: 46%; height: 4px; background: var(--yellow); border-radius: 99px; margin-top: 3px; }
+    .section-title { font-size: 21px; font-weight: 900; color: var(--navy); margin-bottom: 4px; display: inline-block; }
+    .section-title::after { content: ""; display: block; width: 42%; height: 4px; background: var(--yellow); border-radius: 99px; margin-top: 3px; }
     .muted { color: var(--muted); font-size: 13px; line-height: 1.45; }
 
     label { display: block; font-size: 12px; font-weight: 700; color: var(--navy); margin: 12px 0 5px; }
-    input, select, textarea {
-      width: 100%; padding: 13px 14px; border-radius: 14px; border: 1.5px solid var(--border);
-      background: #fff; color: var(--text); font-size: 15px; outline: none;
+    input, select {
+      width: 100%; padding: 13px 14px; border-radius: 13px; border: 1.5px solid var(--border);
+      background: #f8fafc; color: var(--text); font-size: 15px; outline: none; transition: border-color 0.15s, background 0.15s;
     }
-    input:focus, select:focus { border-color: var(--navy); }
+    input:focus, select:focus { border-color: var(--navy); background: #fff; }
+    .input-wrap { position: relative; }
+    .input-wrap input { padding-right: 46px; }
+    .input-eye {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      border: none; background: none; color: var(--muted); font-size: 16px; cursor: pointer; padding: 6px;
+    }
 
     .btn {
-      width: 100%; border: none; border-radius: 999px; padding: 14px 18px;
+      width: 100%; border: none; border-radius: 14px; padding: 14px 18px;
       font-size: 15px; font-weight: 800; cursor: pointer; display: inline-flex;
-      align-items: center; justify-content: center; gap: 8px; transition: transform 0.12s ease;
+      align-items: center; justify-content: center; gap: 8px; transition: transform 0.12s ease, opacity 0.15s;
     }
     .btn:active { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
-    .btn-navy { background: linear-gradient(90deg, var(--navy), var(--navy-2)); color: #fff; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-navy { background: linear-gradient(90deg, var(--navy), var(--navy-2)); color: #fff; box-shadow: 0 8px 18px rgba(11, 31, 92, 0.2); }
     .btn-yellow { background: var(--yellow); color: var(--navy); }
     .btn-outline { background: #fff; color: var(--navy); border: 1.8px solid var(--navy); }
     .btn-soft { background: #eff4ff; color: var(--navy); }
     .btn-ok { background: var(--ok); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
-    .btn-sm { width: auto; padding: 8px 13px; font-size: 12px; }
+    .btn-sm { width: auto; padding: 8px 13px; font-size: 12px; border-radius: 10px; }
 
     .badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
     .b-ok { background: var(--ok-bg); color: var(--ok); }
@@ -98,49 +105,71 @@
     .b-danger { background: var(--danger-bg); color: var(--danger); }
     .b-navy { background: #e0e7ff; color: var(--navy); }
 
-    .progress { width: 100%; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.22); overflow: hidden; margin-top: 8px; }
-    .progress-light { background: #e2e8f0; }
+    .progress { width: 100%; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.24); overflow: hidden; margin-top: 8px; }
     .progress > div { height: 100%; background: var(--yellow); border-radius: 999px; transition: width 0.25s ease; }
 
-    /* Accueil public */
-    .hero-card { background: var(--card); padding: 20px 18px 12px; }
-    .hero-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; text-align: center; }
-    .hero-feat { background: var(--bg); border-radius: 14px; padding: 10px 6px; font-size: 12px; font-weight: 700; color: var(--navy); }
-    .hero-banner {
-      position: relative; border-radius: 20px; overflow: hidden; height: 220px;
-      background: linear-gradient(135deg, #0b1f5c 0%, #1d63ff 65%, #ffd000 160%);
-      color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px;
-      margin: 0 16px 16px;
+    /* ---- PAGE PUBLIQUE & CONNEXION PRO ---- */
+    .pub-hero {
+      background: linear-gradient(155deg, #071642 0%, #0b1f5c 52%, #1d63ff 100%);
+      color: #fff;
+      padding: 28px 20px 44px;
+      border-radius: 0 0 28px 28px;
+      position: relative;
+      overflow: hidden;
     }
-    .hero-tag { position: absolute; top: 14px; left: 14px; background: var(--yellow); color: var(--navy); font-weight: 900; font-size: 12px; padding: 5px 11px; border-radius: 10px; }
-    .install-strip {
+    .pub-hero::after {
+      content: ""; position: absolute; right: -40px; top: -40px;
+      width: 170px; height: 170px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,208,0,0.28), transparent 70%);
+    }
+    .pub-brand-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; position: relative; z-index: 2; }
+    .pub-logo { display: flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 900; letter-spacing: -0.5px; }
+    .pub-logo span { color: var(--yellow); }
+    .pub-badge { background: rgba(255,208,0,0.18); color: var(--yellow); border: 1px solid rgba(255,208,0,0.45); font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 999px; }
+    .pub-headline { font-size: 27px; font-weight: 900; line-height: 1.18; position: relative; z-index: 2; }
+    .pub-headline em { font-style: normal; color: var(--yellow); }
+    .pub-sub { font-size: 14px; color: #dbeafe; margin-top: 10px; line-height: 1.45; position: relative; z-index: 2; }
+    .pub-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 20px; position: relative; z-index: 2;
+    }
+    .pub-stat {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px; padding: 10px 8px; text-align: center; backdrop-filter: blur(6px);
+    }
+    .pub-stat strong { display: block; font-size: 14px; color: var(--yellow); font-weight: 900; }
+    .pub-stat small { font-size: 10px; color: #e2e8f0; }
+
+    .pub-sheet { margin: -24px 16px 20px; position: relative; z-index: 4; }
+    .pub-card {
+      background: #fff; border-radius: 22px; padding: 20px 18px;
+      box-shadow: 0 18px 36px rgba(11, 31, 92, 0.12); border: 1px solid var(--border);
+    }
+    .install-card {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       background: var(--yellow-soft); border: 1.5px solid var(--yellow); border-radius: 16px;
-      padding: 11px 14px; margin: 0 16px 14px;
+      padding: 11px 13px; margin-top: 12px;
     }
+    .pub-foot { text-align: center; font-size: 11px; color: var(--muted); padding: 14px 16px 26px; font-weight: 600; }
 
-    /* Stepper inscription */
+    /* ---- STEPPER INSCRIPTION ---- */
     .steps-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 12px 0 16px; }
     .steps-bar span { height: 5px; border-radius: 99px; background: #cbd5e1; }
     .steps-bar span.done { background: var(--navy); }
     .steps-bar span.active { background: var(--yellow); }
-
     .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
-    .choice-box {
-      border: 2px solid var(--border); border-radius: 16px; padding: 14px; cursor: pointer; background: #fff;
-    }
+    .choice-box { border: 2px solid var(--border); border-radius: 16px; padding: 14px; cursor: pointer; background: #fff; }
     .choice-box.active { border-color: var(--navy); background: #eff4ff; }
-
-    .doc-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      border: 1.5px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 10px; background: #fff;
-    }
+    .doc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1.5px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 10px; background: #fff; }
     .doc-thumb { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); background: #f1f5f9; }
 
-    /* Carte */
-    #map { width: 100%; height: 300px; z-index: 1; }
+    /* ---- CARTE COMBINÉE ACCUEIL + COMMANDER ---- */
+    .credit-strip {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: #fff; padding: 12px 16px 14px;
+    }
+    #map { width: 100%; height: 270px; z-index: 1; }
     .map-floating-top {
-      position: absolute; top: 12px; left: 12px; right: 12px; z-index: 10;
+      position: absolute; top: 10px; left: 10px; right: 10px; z-index: 10;
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
     .vehicle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
@@ -148,24 +177,17 @@
     .veh-card.active { border-color: var(--navy); background: #0b1f5c; color: #fff; }
     .veh-card.active .muted { color: #dbeafe; }
 
-    /* KPI & listes */
+    /* ---- KPI & LISTES ---- */
     .kpi-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .kpi-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px; }
-    .kpi .val { font-size: 18px; font-weight: 900; color: var(--navy); margin-top: 4px; }
+    .kpi .val { font-size: 16px; font-weight: 900; color: var(--navy); margin-top: 4px; }
     .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
-    .chip {
-      border: 1px solid var(--border); background: #fff; color: var(--navy);
-      padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; cursor: pointer;
-    }
+    .chip { border: 1px solid var(--border); background: #fff; color: var(--navy); padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; cursor: pointer; }
     .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
     .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .avatar {
-      width: 42px; height: 42px; border-radius: 50%; background: var(--navy); color: var(--yellow);
-      display: grid; place-items: center; font-weight: 900; flex-shrink: 0;
-    }
+    .avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--navy); color: var(--yellow); display: grid; place-items: center; font-weight: 900; flex-shrink: 0; }
 
-    /* Bottom nav */
+    /* ---- BOTTOM NAV ---- */
     .bottom-nav {
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
       width: 100%; max-width: 480px; background: var(--card); border-top: 1px solid var(--border);
@@ -174,15 +196,12 @@
     .bottom-nav.show { display: flex; }
     .nav-item {
       border: none; background: none; color: var(--muted); font-size: 10px; font-weight: 800;
-      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 6px; border-radius: 10px;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 5px 8px; border-radius: 12px;
     }
     .nav-item.active { color: var(--navy); background: var(--yellow-soft); }
 
-    /* Modal & Toast */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(11, 31, 92, 0.55); display: none;
-      align-items: center; justify-content: center; padding: 16px; z-index: 80;
-    }
+    /* ---- MODAL & TOAST ---- */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(11, 31, 92, 0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 80; }
     .modal-backdrop.show { display: flex; }
     .modal-box { width: 100%; max-width: 420px; background: #fff; border-radius: 20px; padding: 18px; max-height: 86dvh; overflow-y: auto; }
     .toast {
@@ -200,73 +219,75 @@
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar" id="app-header">
-      <div class="brand-logo"><img src="./icon.svg" alt="" width="28" height="28" style="border-radius:8px;" />Speed<span>.</span></div>
+  <div class="app-shell public-mode" id="app-shell">
+    <header class="topbar" id="app-header" style="display:none;">
+      <div class="brand-logo"><img src="./icon.svg" alt="" width="26" height="26" style="border-radius:7px;" />Speed<span>.</span></div>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span class="brand-pill" id="header-role-pill" style="display:none;"></span>
-        <button type="button" class="icon-btn" id="btn-header-logout" style="display:none;" title="Déconnexion">⎋</button>
+        <span class="brand-pill" id="header-role-pill"></span>
+        <button type="button" class="icon-btn" id="btn-header-logout" title="Déconnexion">⎋</button>
       </div>
     </header>
 
-    <!-- PUBLIC : ACCUEIL -->
-    <section id="view-landing" class="view no-pad active">
-      <div class="install-strip" id="install-strip">
-        <div>
-          <div style="font-weight:900;font-size:13px;color:var(--navy);">Installer Speed PWA</div>
-          <div class="muted" style="font-size:11px;">Téléchargez l'application dès la première visite</div>
+    <!-- PUBLIC : ACCUEIL & CONNEXION PROFESSIONNELLE -->
+    <section id="view-auth" class="view no-pad active">
+      <div class="pub-hero">
+        <div class="pub-brand-row">
+          <div class="pub-logo"><img src="./icon.svg" alt="" width="34" height="34" style="border-radius:10px;" />Speed<span>.</span></div>
+          <span class="pub-badge">LOMÉ • TOGO</span>
         </div>
-        <button type="button" class="btn btn-yellow btn-sm" id="btn-install">Télécharger</button>
-      </div>
-
-      <div class="hero-card">
-        <div class="section-title" style="font-size:26px;">Vos courses à crédit, en toute simplicité</div>
-        <p class="muted" style="margin-top:8px;">Roulez à Lomé aujourd'hui avec vos champions moto et voiture. Clôture et règlement groupé tous les 28 jours.</p>
-
-        <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px;">
-          <button type="button" class="btn btn-navy" id="go-login">Se connecter →</button>
-          <button type="button" class="btn btn-outline" id="go-register">Créer un compte →</button>
-        </div>
-
-        <div class="hero-features">
-          <div class="hero-feat">🏍️ Moto 50 F/km</div>
-          <div class="hero-feat">🚗 Voiture 100 F/km</div>
-          <div class="hero-feat">💳 Cycle 28 jours</div>
+        <h1 class="pub-headline">Roulez aujourd'hui,<br />réglez tous les <em>28 jours</em>.</h1>
+        <p class="pub-sub">La plateforme de mobilité à crédit pour les particuliers et les entreprises à Lomé.</p>
+        <div class="pub-stats">
+          <div class="pub-stat"><strong>50 F/km</strong><small>Moto</small></div>
+          <div class="pub-stat"><strong>100 F/km</strong><small>Voiture</small></div>
+          <div class="pub-stat"><strong>28 jours</strong><small>Clôture</small></div>
         </div>
       </div>
 
-      <div class="hero-banner">
-        <div class="hero-tag">TG • LOMÉ</div>
-        <div style="font-size:22px;font-weight:900;">Moto-taxi &amp; Voiture à Lomé</div>
-        <div style="font-size:13px;opacity:0.92;margin-top:4px;">Disponible 7j/7 • Double validation • Crédit maîtrisé</div>
-      </div>
-    </section>
+      <div class="pub-sheet">
+        <div class="pub-card">
+          <div style="font-size:19px;font-weight:900;color:var(--navy);">Connexion</div>
+          <p class="muted" style="margin-top:2px;">Accédez à votre espace Speed en toute sécurité.</p>
 
-    <!-- PUBLIC : CONNEXION -->
-    <section id="view-login" class="view">
-      <button type="button" class="btn btn-soft btn-sm" data-back="view-landing" style="margin-bottom:14px;">← Retour</button>
-      <div class="card">
-        <div class="section-title">Se connecter</div>
-        <p class="muted" style="margin-top:6px;">Bon retour sur Speed. Connectez-vous pour accéder à votre espace.</p>
-        <form id="form-login">
-          <label>Email</label>
-          <input type="email" id="login-email" required placeholder="exemple@email.com" />
-          <label>Mot de passe</label>
-          <input type="password" id="login-password" required placeholder="••••••••" />
-          <button type="button" class="btn btn-soft btn-sm" id="btn-forgot" style="margin-top:10px;background:none;color:var(--navy);">Mot de passe oublié ?</button>
-          <button type="submit" class="btn btn-navy" style="margin-top:12px;">Se connecter →</button>
-        </form>
-        <div style="margin-top:14px;text-align:center;">
-          <span class="muted">Pas encore de compte ?</span>
-          <button type="button" class="btn btn-outline btn-sm" id="login-to-reg" style="margin-left:6px;">Créer un compte</button>
+          <form id="form-login" style="margin-top:8px;">
+            <label>Adresse e-mail</label>
+            <input type="email" id="login-email" required placeholder="exemple@email.com" autocomplete="email" />
+            <label>Mot de passe</label>
+            <div class="input-wrap">
+              <input type="password" id="login-password" required placeholder="Votre mot de passe" autocomplete="current-password" />
+              <button type="button" class="input-eye" id="toggle-login-pass" aria-label="Afficher le mot de passe">👁</button>
+            </div>
+            <div style="text-align:right;margin:8px 0 12px;">
+              <button type="button" id="btn-forgot" style="background:none;border:none;color:var(--blue);font-weight:700;font-size:12px;cursor:pointer;">Mot de passe oublié ?</button>
+            </div>
+            <button type="submit" class="btn btn-navy">Se connecter →</button>
+          </form>
+
+          <div style="display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--muted);font-size:12px;">
+            <span style="flex:1;height:1px;background:var(--border);"></span>
+            <span>Nouveau client ?</span>
+            <span style="flex:1;height:1px;background:var(--border);"></span>
+          </div>
+
+          <button type="button" class="btn btn-outline" id="go-register">Créer un compte particulier</button>
+        </div>
+
+        <div class="install-card" id="install-strip">
+          <div>
+            <div style="font-weight:900;font-size:13px;color:var(--navy);">Installer Speed</div>
+            <div class="muted" style="font-size:11px;">Ajoutez l'application sur votre écran d'accueil</div>
+          </div>
+          <button type="button" class="btn btn-yellow btn-sm" id="btn-install">Télécharger</button>
         </div>
       </div>
+
+      <div class="pub-foot">Speed Mobility • Double validation obligatoire • Lomé, Togo</div>
     </section>
 
     <!-- PUBLIC : INSCRIPTION PARTICULIER (5 ÉTAPES) -->
     <section id="view-register" class="view">
       <div class="row-between">
-        <button type="button" class="btn btn-soft btn-sm" data-back="view-landing">← Retour</button>
+        <button type="button" class="btn btn-soft btn-sm" id="back-to-auth">← Connexion</button>
         <span class="badge b-navy" id="reg-step-label">Étape 1 sur 5</span>
       </div>
       <div class="steps-bar" id="reg-steps-bar">
@@ -276,7 +297,7 @@
       <form id="form-register" class="card">
         <div class="reg-step" data-step="1">
           <div class="section-title">Inscription</div>
-          <p class="muted" style="margin-top:6px;">Informations personnelles du client particulier.</p>
+          <p class="muted" style="margin-top:6px;">Réservée aux clients particuliers. Les entreprises et champions sont créés par l'admin.</p>
           <label>Nom complet</label>
           <input type="text" id="reg-nom" required placeholder="Ex : Jean Kossi" />
           <label>Téléphone</label>
@@ -304,7 +325,7 @@
 
         <div class="reg-step" data-step="3" style="display:none;">
           <div class="section-title">Documents KYC</div>
-          <p class="muted" style="margin-top:6px;">Photos compressées automatiquement (sans Storage).</p>
+          <p class="muted" style="margin-top:6px;">Photos compressées automatiquement dans votre dossier.</p>
           <div class="doc-row">
             <img id="prev-identite" class="doc-thumb" alt="" />
             <div style="flex:1;"><strong style="font-size:13px;">Carte d'identité</strong><div class="muted" style="font-size:11px;">Recto / verso</div></div>
@@ -328,7 +349,7 @@
 
         <div class="reg-step" data-step="4" style="display:none;">
           <div class="section-title">Dépôt &amp; Plafond</div>
-          <p class="muted" style="margin-top:6px;">Choisissez votre dépôt de garantie pour déterminer votre plafond.</p>
+          <p class="muted" style="margin-top:6px;">Choisissez votre dépôt de garantie pour fixer votre plafond.</p>
           <div class="choice-grid">
             <div class="choice-box active" data-depot="10000" data-plafond="20000">
               <div style="font-weight:900;color:var(--navy);">10 000 F</div>
@@ -367,38 +388,26 @@
       </div>
     </section>
 
-    <!-- CLIENT / EMPLOYÉ : ACCUEIL -->
-    <section id="view-client-home" class="view">
-      <div class="card card-navy">
+    <!-- CLIENT / EMPLOYÉ : ACCUEIL + COMMANDER COMBINÉS -->
+    <section id="view-client-map" class="view no-pad">
+      <div class="credit-strip">
         <div class="row-between">
           <div>
-            <div style="font-size:12px;opacity:0.85;" id="client-role-caption">Espace Client</div>
-            <div style="font-size:20px;font-weight:900;" id="client-welcome">Bonjour</div>
+            <div style="font-size:11px;opacity:0.85;" id="client-role-caption">Espace Client</div>
+            <div style="font-size:16px;font-weight:900;" id="client-welcome">Bonjour</div>
           </div>
-          <span class="badge b-warn" id="client-cycle-badge">Cycle actif</span>
+          <div style="text-align:right;">
+            <div style="font-size:11px;opacity:0.85;" id="client-debt-label">Dette du cycle</div>
+            <div style="font-size:18px;font-weight:900;color:var(--yellow);" id="client-home-debt">0 F</div>
+          </div>
         </div>
-        <div style="margin-top:14px;">
-          <div style="font-size:12px;opacity:0.85;" id="client-debt-label">Dette du cycle</div>
-          <div style="font-size:28px;font-weight:900;color:var(--yellow);" id="client-home-debt">0 F</div>
-          <div class="progress"><div id="client-home-bar" style="width:0%;"></div></div>
-          <div class="row-between" style="font-size:12px;margin-top:6px;opacity:0.9;">
-            <span id="client-home-limit">Plafond : 0 F</span>
-            <span id="client-home-left">Reste : 0 F</span>
-          </div>
+        <div class="progress"><div id="client-home-bar" style="width:0%;"></div></div>
+        <div class="row-between" style="font-size:11px;margin-top:5px;opacity:0.92;">
+          <span id="client-home-limit">Plafond : 0 F</span>
+          <span id="client-home-left">Reste : 0 F</span>
         </div>
       </div>
 
-      <div class="card">
-        <div style="font-weight:900;color:var(--navy);margin-bottom:6px;">Comment fonctionne Speed ?</div>
-        <p class="muted" id="client-concept-text">
-          Commandez vos motos ou voitures à crédit à Lomé. Chaque course validée s'ajoute à votre plafond du cycle de 28 jours.
-        </p>
-        <button type="button" class="btn btn-yellow" style="margin-top:14px;" onclick="switchTab('client','map')">Commander une course →</button>
-      </div>
-    </section>
-
-    <!-- CLIENT / EMPLOYÉ : CARTE -->
-    <section id="view-client-map" class="view no-pad">
       <div style="position:relative;">
         <div id="map"></div>
         <div class="map-floating-top">
@@ -407,11 +416,11 @@
         </div>
       </div>
 
-      <div class="card" style="border-radius:24px 24px 0 0;margin:-18px 0 0;position:relative;z-index:15;">
-        <div class="section-title" style="font-size:19px;">Commander une course</div>
+      <div class="card" style="border-radius:24px 24px 0 0;margin:-16px 0 0;position:relative;z-index:15;">
+        <div class="section-title" style="font-size:18px;">Où allez-vous ?</div>
         <label>Départ (GPS verrouillé)</label>
         <input type="text" id="ride-depart" readonly />
-        <label>Destination ("Où allez-vous ?" ou touchez la carte)</label>
+        <label>Destination (recherche ou touchez la carte)</label>
         <div style="display:flex;gap:8px;">
           <input type="text" id="ride-arrivee-search" placeholder="Ex : Marché d'Hédzranawoé, Lomé" />
           <button type="button" class="btn btn-soft btn-sm" id="btn-search-dest">OK</button>
@@ -463,7 +472,7 @@
     <section id="view-client-wallet" class="view">
       <div class="section-title" style="margin-bottom:10px;">Mon Portefeuille</div>
       <div class="card card-navy">
-        <div style="font-size:12px;opacity:0.85;" id="wallet-cycle-title">DETTE DU CYCLE</div>
+        <div style="font-size:12px;opacity:0.85;">DETTE DU CYCLE (28 JOURS)</div>
         <div style="font-size:32px;font-weight:900;color:var(--yellow);margin:4px 0;" id="wallet-debt">0 F</div>
         <div class="row-between" style="font-size:13px;">
           <span id="wallet-limit">Plafond : 0 F</span>
@@ -480,6 +489,10 @@
     <!-- CLIENT / EMPLOYÉ : COMPTE -->
     <section id="view-client-account" class="view">
       <div class="card" id="client-profile-card"></div>
+      <div class="card">
+        <div style="font-weight:900;color:var(--navy);margin-bottom:6px;">Règles Speed</div>
+        <p class="muted" id="client-concept-text"></p>
+      </div>
       <button type="button" class="btn btn-danger" id="btn-client-logout">Se déconnecter</button>
     </section>
 
@@ -536,7 +549,7 @@
       <div class="kpi-3">
         <div class="kpi"><div class="muted">À encaisser</div><div class="val" id="adm-k-collect">0 F</div></div>
         <div class="kpi"><div class="muted">Champions</div><div class="val" id="adm-k-champs">0 F</div></div>
-        <div class="kpi"><div class="muted">Commission 10%</div><div class="val" id="adm-k-comm">0 F</div></div>
+        <div class="kpi"><div class="muted">Comm. 10%</div><div class="val" id="adm-k-comm">0 F</div></div>
       </div>
       <div class="card">
         <div class="row-between" style="margin-bottom:8px;">
@@ -627,7 +640,7 @@
       <div class="kpi-3">
         <div class="kpi"><div class="muted">À encaisser</div><div class="val" id="cl-collect">0 F</div></div>
         <div class="kpi"><div class="muted">Champions</div><div class="val" id="cl-champs">0 F</div></div>
-        <div class="kpi"><div class="muted">Commission 10%</div><div class="val" id="cl-comm">0 F</div></div>
+        <div class="kpi"><div class="muted">Comm. 10%</div><div class="val" id="cl-comm">0 F</div></div>
       </div>
       <div class="card">
         <button type="button" class="btn btn-danger" id="btn-close-cycle">⚠ Clôturer le cycle de 28 jours</button>
@@ -655,7 +668,7 @@
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
       getFirestore, doc, setDoc, getDoc, updateDoc, addDoc, collection,
-      query, where, onSnapshot, serverTimestamp, writeBatch
+      onSnapshot, serverTimestamp, writeBatch
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -674,39 +687,22 @@
     const db = getFirestore(app);
 
     const state = {
-      user: null,
-      profile: null,
-      users: [],
-      orgs: [],
-      rides: [],
-      cycles: [],
-      payments: [],
-      currentRole: null,
-      currentTab: "home",
-      regDepot: 10000,
-      regPlafond: 20000,
+      user: null, profile: null, users: [], orgs: [], rides: [], cycles: [], payments: [],
+      currentRole: null, currentTab: "map",
+      regDepot: 10000, regPlafond: 20000,
       regDocs: { identite: "", paye: "", facture: "" },
       gpsLocked: true,
       origin: { lat: 6.1319, lng: 1.2228, label: "Lomé Centre, Togo" },
-      dest: null,
-      distanceKm: 0,
-      vehicle: "moto",
-      clientHistFilter: "all",
-      adminRideFilter: "all",
-      adminClientFilter: "all",
-      deferredInstall: null,
-      map: null,
-      originMarker: null,
-      destMarker: null,
-      routeLine: null,
+      dest: null, distanceKm: 0, vehicle: "moto",
+      clientHistFilter: "all", adminRideFilter: "all", adminClientFilter: "all",
+      deferredInstall: null, map: null, originMarker: null, destMarker: null, routeLine: null,
       unsubs: []
     };
 
     const fmt = (n) => `${Number(n || 0).toLocaleString("fr-FR")} F`;
     const toast = (msg) => {
       const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
+      el.textContent = msg; el.classList.add("show");
       setTimeout(() => el.classList.remove("show"), 3200);
     };
     const openModal = (html) => {
@@ -724,10 +720,8 @@
     }
 
     function haversineKm(a, b) {
-      const R = 6371;
-      const toRad = (x) => (x * Math.PI) / 180;
-      const dLat = toRad(b.lat - a.lat);
-      const dLng = toRad(b.lng - a.lng);
+      const R = 6371, toRad = (x) => (x * Math.PI) / 180;
+      const dLat = toRad(b.lat - a.lat), dLng = toRad(b.lng - a.lng);
       const s = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
       return Number((2 * R * Math.asin(Math.sqrt(s)) * 1.25).toFixed(2));
     }
@@ -740,7 +734,6 @@
 
     const NAV_CONFIG = {
       client: [
-        { id: "home", label: "Accueil", icon: "🏠" },
         { id: "map", label: "Commander", icon: "📍" },
         { id: "history", label: "Historique", icon: "🕒" },
         { id: "wallet", label: "Portefeuille", icon: "💳" },
@@ -763,14 +756,12 @@
     };
 
     window.switchTab = (role, tab) => {
-      state.currentRole = role;
-      state.currentTab = tab;
+      state.currentRole = role; state.currentTab = tab;
       const nav = document.getElementById("bottom-nav");
       nav.classList.add("show");
       nav.innerHTML = (NAV_CONFIG[role] || []).map(item =>
         `<button type="button" class="nav-item ${item.id === tab ? "active" : ""}" onclick="switchTab('${role}','${item.id}')"><span>${item.icon}</span><span>${item.label}</span></button>`
       ).join("");
-
       const prefix = role === "client" ? "view-client-" : role === "champion" ? "view-champ-" : "view-admin-";
       showView(prefix + tab);
       renderAll();
@@ -785,15 +776,28 @@
         await state.deferredInstall.userChoice;
         state.deferredInstall = null;
       } else {
-        toast("Utilisez le menu du navigateur : Installer l'application.");
+        toast("Menu du navigateur (⋮) → Installer l'application.");
       }
     };
 
+    // Afficher/masquer mot de passe
+    document.getElementById("toggle-login-pass").onclick = () => {
+      const inp = document.getElementById("login-password");
+      inp.type = inp.type === "password" ? "text" : "password";
+    };
+
     // Navigation publique
-    document.getElementById("go-login").onclick = () => showView("view-login");
-    document.getElementById("go-register").onclick = () => { nextRegStep(1); showView("view-register"); };
-    document.getElementById("login-to-reg").onclick = () => { nextRegStep(1); showView("view-register"); };
-    document.querySelectorAll("[data-back]").forEach(b => b.onclick = () => showView(b.dataset.back));
+    document.getElementById("go-register").onclick = () => {
+      document.getElementById("app-header").style.display = "flex";
+      document.getElementById("header-role-pill").style.display = "none";
+      document.getElementById("btn-header-logout").style.display = "none";
+      nextRegStep(1);
+      showView("view-register");
+    };
+    document.getElementById("back-to-auth").onclick = () => {
+      document.getElementById("app-header").style.display = "none";
+      showView("view-auth");
+    };
 
     const logoutAll = () => signOut(auth);
     document.getElementById("btn-header-logout").onclick = logoutAll;
@@ -806,13 +810,13 @@
       e.preventDefault();
       try {
         await signInWithEmailAndPassword(auth, document.getElementById("login-email").value.trim(), document.getElementById("login-password").value);
-      } catch (err) { toast("Connexion impossible : " + err.message); }
+      } catch (err) { toast("E-mail ou mot de passe incorrect."); }
     };
     document.getElementById("btn-forgot").onclick = async () => {
       const email = document.getElementById("login-email").value.trim();
-      if (!email) return toast("Saisissez votre email d'abord.");
-      try { await sendPasswordResetEmail(auth, email); toast("Email de réinitialisation envoyé."); }
-      catch { toast("Erreur d'envoi."); }
+      if (!email) return toast("Saisissez votre e-mail d'abord.");
+      try { await sendPasswordResetEmail(auth, email); toast("E-mail de réinitialisation envoyé."); }
+      catch { toast("Impossible d'envoyer l'e-mail."); }
     };
 
     // Inscription 5 étapes
@@ -855,12 +859,10 @@
 
     document.querySelectorAll("input[type='file'][data-doc]").forEach(inp => {
       inp.onchange = async () => {
-        const f = inp.files[0];
-        if (!f) return;
-        const docKey = inp.dataset.doc;
+        const f = inp.files[0]; if (!f) return;
         const dataUrl = await compressPhoto(f);
-        state.regDocs[docKey] = dataUrl;
-        document.getElementById("prev-" + docKey).src = dataUrl;
+        state.regDocs[inp.dataset.doc] = dataUrl;
+        document.getElementById("prev-" + inp.dataset.doc).src = dataUrl;
         toast("Document compressé.");
       };
     });
@@ -884,17 +886,10 @@
           quartier: document.getElementById("reg-quartier").value.trim(),
           adresse: document.getElementById("reg-adresse").value.trim(),
           profession: document.getElementById("reg-profession").value.trim(),
-          role: "particulier",
-          statut: "en_attente",
-          depot: state.regDepot,
-          plafond: state.regPlafond,
-          detteCycle: 0,
-          entrepriseId: null,
-          vehicule: null,
-          plaque: null,
-          enLigne: false,
-          documents: state.regDocs,
-          createdAt: serverTimestamp()
+          role: "particulier", statut: "en_attente",
+          depot: state.regDepot, plafond: state.regPlafond, detteCycle: 0,
+          entrepriseId: null, vehicule: null, plaque: null, enLigne: false,
+          documents: state.regDocs, createdAt: serverTimestamp()
         });
         toast("Inscription envoyée ! En attente de validation.");
       } catch (err) { toast("Erreur : " + err.message); }
@@ -961,10 +956,8 @@
       if (state.routeLine) state.map.removeLayer(state.routeLine);
       state.routeLine = L.polyline([[state.origin.lat, state.origin.lng], [state.dest.lat, state.dest.lng]], { color: "#1d63ff", weight: 5 }).addTo(state.map);
       state.distanceKm = haversineKm(state.origin, state.dest);
-      const pMoto = computePrice("moto", state.distanceKm);
-      const pVoit = computePrice("voiture", state.distanceKm);
-      document.getElementById("price-moto").textContent = fmt(pMoto);
-      document.getElementById("price-voiture").textContent = fmt(pVoit);
+      document.getElementById("price-moto").textContent = fmt(computePrice("moto", state.distanceKm));
+      document.getElementById("price-voiture").textContent = fmt(computePrice("voiture", state.distanceKm));
       const price = computePrice(state.vehicle, state.distanceKm);
       document.getElementById("ride-summary").textContent = `${state.distanceKm} km • ${fmt(price)}`;
       updateOrderButton(price);
@@ -983,12 +976,10 @@
       const u = state.profile || {};
       if (u.role === "employe" && u.entrepriseId) {
         const org = state.orgs.find(o => o.id === u.entrepriseId) || {};
-        const plafond = Number(org.plafond || 0);
-        const dette = Number(org.detteCycle || 0);
+        const plafond = Number(org.plafond || 0), dette = Number(org.detteCycle || 0);
         return { plafond, dette, left: Math.max(0, plafond - dette), orgId: org.id };
       }
-      const plafond = Number(u.plafond || 0);
-      const dette = Number(u.detteCycle || 0);
+      const plafond = Number(u.plafond || 0), dette = Number(u.detteCycle || 0);
       return { plafond, dette, left: Math.max(0, plafond - dette), orgId: null };
     }
 
@@ -1008,38 +999,24 @@
       if (ctx.dette + price > ctx.plafond) return toast("Plafond insuffisant.");
       const openCycle = state.cycles.find(c => c.statut === "ouvert");
       await addDoc(collection(db, "courses"), {
-        clientId: state.user.uid,
-        clientNom: state.profile.nom || state.profile.email,
-        championId: null,
-        championNom: null,
-        entrepriseId: ctx.orgId,
-        type: state.vehicle,
-        depart: state.origin.label,
-        arrivee: state.dest.label,
-        departLat: state.origin.lat,
-        departLng: state.origin.lng,
-        arriveeLat: state.dest.lat,
-        arriveeLng: state.dest.lng,
-        km: state.distanceKm,
-        prix: price,
-        commission: Math.round(price * 0.1),
-        gainChampion: price - Math.round(price * 0.1),
-        statut: "en_attente",
-        valideClient: false,
-        valideChampion: false,
-        cycleId: openCycle ? openCycle.id : null,
-        createdAt: serverTimestamp()
+        clientId: state.user.uid, clientNom: state.profile.nom || state.profile.email,
+        championId: null, championNom: null, entrepriseId: ctx.orgId, type: state.vehicle,
+        depart: state.origin.label, arrivee: state.dest.label,
+        departLat: state.origin.lat, departLng: state.origin.lng,
+        arriveeLat: state.dest.lat, arriveeLng: state.dest.lng,
+        km: state.distanceKm, prix: price,
+        commission: Math.round(price * 0.1), gainChampion: price - Math.round(price * 0.1),
+        statut: "en_attente", valideClient: false, valideChampion: false,
+        cycleId: openCycle ? openCycle.id : null, createdAt: serverTimestamp()
       });
       toast("Course envoyée aux champions !");
     };
 
-    // Champion online toggle
     document.getElementById("champ-online-toggle").onchange = async (e) => {
       await updateDoc(doc(db, "users", state.user.uid), { enLigne: e.target.checked });
       toast(e.target.checked ? "Vous êtes en ligne." : "Vous êtes hors ligne.");
     };
 
-    // Admin : créer champion (2e instance Auth)
     document.getElementById("form-admin-champ").onsubmit = async (e) => {
       e.preventDefault();
       try {
@@ -1049,8 +1026,7 @@
         await setDoc(doc(db, "users", cred.user.uid), {
           nom: document.getElementById("ac-nom").value.trim(),
           telephone: document.getElementById("ac-tel").value.trim(),
-          email,
-          ville: "Lomé", quartier: "Lomé", adresse: "Lomé", profession: "Champion",
+          email, ville: "Lomé", quartier: "Lomé", adresse: "Lomé", profession: "Champion",
           role: "champion", statut: "valide", depot: 0, plafond: 0, detteCycle: 0,
           entrepriseId: null, vehicule: document.getElementById("ac-veh").value,
           plaque: document.getElementById("ac-plaque").value.trim(),
@@ -1058,11 +1034,10 @@
         });
         await signOut(secondaryAuth);
         e.target.reset();
-        toast("Champion créé (admin toujours connecté).");
+        toast("Champion créé.");
       } catch (err) { toast("Erreur : " + err.message); }
     };
 
-    // Admin : créer entreprise
     document.getElementById("form-admin-org").onsubmit = async (e) => {
       e.preventDefault();
       await addDoc(collection(db, "entreprises"), {
@@ -1076,7 +1051,6 @@
       toast("Entreprise créée.");
     };
 
-    // Admin : créer employé (2e instance Auth)
     document.getElementById("form-admin-emp").onsubmit = async (e) => {
       e.preventDefault();
       try {
@@ -1094,18 +1068,16 @@
         });
         await signOut(secondaryAuth);
         e.target.reset();
-        toast("Employé rattaché à l'entreprise.");
+        toast("Employé créé et rattaché.");
       } catch (err) { toast("Erreur : " + err.message); }
     };
 
-    // Clôture des 28 jours
     document.getElementById("btn-close-cycle").onclick = async () => {
       const validatedRides = state.rides.filter(r => r.statut === "validee");
       if (!validatedRides.length) return toast("Aucune course validée à clôturer.");
       const batch = writeBatch(db);
       let total = 0, commission = 0;
       const clientMap = {}, orgMap = {}, champMap = {};
-
       validatedRides.forEach(r => {
         const prix = Number(r.prix || 0);
         const comm = Number(r.commission ?? Math.round(prix * 0.1));
@@ -1116,12 +1088,9 @@
         if (r.championId) champMap[r.championId] = (champMap[r.championId] || 0) + gain;
         batch.update(doc(db, "courses", r.id), { statut: "a_payer" });
       });
-
       const cycleRef = doc(collection(db, "cycles"));
-      const now = new Date();
-      const end = new Date(now.getTime() + 28 * 86400000);
+      const now = new Date(), end = new Date(now.getTime() + 28 * 86400000);
       batch.set(cycleRef, { dateDebut: now.toISOString().slice(0, 10), dateFin: end.toISOString().slice(0, 10), statut: "cloture", total, commission, createdAt: serverTimestamp() });
-
       Object.entries(clientMap).forEach(([userId, montant]) => {
         batch.set(doc(collection(db, "paiements")), { userId, entrepriseId: null, cycleId: cycleRef.id, montant, sens: "client_vers_speed", statut: "a_payer", datePaiement: null, createdAt: serverTimestamp() });
         batch.update(doc(db, "users", userId), { detteCycle: 0 });
@@ -1133,12 +1102,10 @@
       Object.entries(champMap).forEach(([userId, montant]) => {
         batch.set(doc(collection(db, "paiements")), { userId, entrepriseId: null, cycleId: cycleRef.id, montant, sens: "speed_vers_champion", statut: "a_payer", datePaiement: null, createdAt: serverTimestamp() });
       });
-
       await batch.commit();
       toast(`Cycle clôturé : ${fmt(total)} • Commission ${fmt(commission)}.`);
     };
 
-    // Actions globales exposées
     window.viewDocs = (uid) => {
       const u = state.users.find(x => x.id === uid) || {};
       const d = u.documents || {};
@@ -1171,8 +1138,7 @@
       toast("En attente de validation du client.");
     };
     window.clientValidateRide = async (id) => {
-      const r = state.rides.find(x => x.id === id);
-      if (!r) return;
+      const r = state.rides.find(x => x.id === id); if (!r) return;
       const batch = writeBatch(db);
       batch.update(doc(db, "courses", id), { valideClient: true, statut: "validee" });
       if (r.entrepriseId) {
@@ -1192,8 +1158,7 @@
     window.closeModal = closeModal;
 
     function renderAll() {
-      const u = state.profile;
-      if (!u) return;
+      const u = state.profile; if (!u) return;
       const role = u.role;
 
       if (role === "particulier" || role === "employe") {
@@ -1201,11 +1166,12 @@
         const pct = ctx.plafond ? Math.min(100, Math.round((ctx.dette / ctx.plafond) * 100)) : 0;
         document.getElementById("client-role-caption").textContent = role === "employe" ? "Employé d'entreprise" : "Client particulier";
         document.getElementById("client-welcome").textContent = `Bonjour, ${u.nom || ""}`;
-        document.getElementById("client-debt-label").textContent = role === "employe" ? "Facture entreprise (cycle)" : "Dette du cycle";
+        document.getElementById("client-debt-label").textContent = role === "employe" ? "Facture entreprise" : "Dette du cycle";
         document.getElementById("client-home-debt").textContent = fmt(ctx.dette);
         document.getElementById("client-home-bar").style.width = pct + "%";
         document.getElementById("client-home-limit").textContent = `Plafond : ${fmt(ctx.plafond)}`;
         document.getElementById("client-home-left").textContent = `Reste : ${fmt(ctx.left)}`;
+        document.getElementById("ride-credit-left").textContent = fmt(ctx.left);
         document.getElementById("client-concept-text").textContent = role === "employe"
           ? "Vos courses sont prises en charge par votre entreprise jusqu'à la clôture des 28 jours."
           : "Chaque course validée s'ajoute à votre dette du cycle (28 jours), plafonnée selon votre dépôt.";
@@ -1226,14 +1192,14 @@
 
         const activeR = state.rides.find(r => r.clientId === state.user.uid && ["en_attente","acceptee","terminee"].includes(r.statut));
         document.getElementById("active-ride-box").innerHTML = activeR ? `
-          <div class="card" style="background:#eff4ff;">
+          <div class="card" style="background:#eff4ff;margin:0;">
             <div class="row-between"><strong>Course ${activeR.statut}</strong><span class="badge b-navy">${fmt(activeR.prix)}</span></div>
             <div class="muted">${activeR.championNom ? "Champion : " + activeR.championNom : "Recherche d'un champion..."}</div>
             ${activeR.statut === "terminee" && !activeR.valideClient ? `<button type="button" class="btn btn-ok btn-sm" style="margin-top:8px;" onclick="clientValidateRide('${activeR.id}')">Confirmer l'arrivée</button>` : ""}
           </div>` : "";
 
         const myPays = state.payments.filter(p => p.userId === state.user.uid || (u.entrepriseId && p.entrepriseId === u.entrepriseId));
-        document.getElementById("client-payments-list").innerHTML = myPays.map(p => `<div class="row-between" style="padding:8px 0;border-top:1px solid var(--border);"><span>${p.cycleId || "Cycle"} • ${fmt(p.montant)}</span><span class="badge ${p.statut === "paye" ? "b-ok" : "b-warn"}">${p.statut}</span></div>`).join("") || "Aucun paiement.";
+        document.getElementById("client-payments-list").innerHTML = myPays.map(p => `<div class="row-between" style="padding:8px 0;border-top:1px solid var(--border);"><span>${fmt(p.montant)}</span><span class="badge ${p.statut === "paye" ? "b-ok" : "b-warn"}">${p.statut}</span></div>`).join("") || "Aucun paiement.";
         document.getElementById("client-profile-card").innerHTML = `<h3 style="color:var(--navy);">${u.nom}</h3><div class="muted">${u.email} • ${u.telephone || ""}</div><div class="muted" style="margin-top:4px;">${u.quartier || ""}, ${u.ville || "Lomé"}</div>`;
       }
 
@@ -1279,7 +1245,7 @@
         const champsToPay = validatedRides.reduce((s, r) => s + Number(r.gainChampion || 0), 0);
         const comm = validatedRides.reduce((s, r) => s + Number(r.commission || 0), 0);
 
-        ["adm-k-users","cl-collect"].forEach((id, idx) => { if (idx === 0) document.getElementById(id).textContent = state.users.length; });
+        document.getElementById("adm-k-users").textContent = state.users.length;
         document.getElementById("adm-k-pending").textContent = pending.length;
         document.getElementById("adm-k-orgs").textContent = state.orgs.length;
         document.getElementById("adm-k-collect").textContent = fmt(toCollect);
@@ -1305,8 +1271,7 @@
 
         const search = (document.getElementById("adm-client-search").value || "").toLowerCase();
         const filteredClients = clients.filter(x => {
-          const matchText = `${x.nom || ""} ${x.telephone || ""} ${x.email || ""}`.toLowerCase().includes(search);
-          if (!matchText) return false;
+          if (!`${x.nom || ""} ${x.telephone || ""} ${x.email || ""}`.toLowerCase().includes(search)) return false;
           if (state.adminClientFilter === "dette") return Number(x.detteCycle || 0) > 0;
           if (state.adminClientFilter === "plafond") return Number(x.plafond || 0) > 0 && Number(x.detteCycle || 0) >= Number(x.plafond || 0);
           if (state.adminClientFilter === "bloque") return x.statut === "bloque";
@@ -1359,7 +1324,6 @@
       }
     }
 
-    // Filtres
     document.querySelectorAll("#hist-filters .chip").forEach(ch => ch.onclick = () => {
       document.querySelectorAll("#hist-filters .chip").forEach(x => x.classList.remove("active"));
       ch.classList.add("active"); state.clientHistFilter = ch.dataset.f; renderAll();
@@ -1375,8 +1339,7 @@
     document.getElementById("adm-client-search").oninput = () => renderAll();
 
     function startListeners() {
-      state.unsubs.forEach(u => u());
-      state.unsubs = [];
+      state.unsubs.forEach(u => u()); state.unsubs = [];
       state.unsubs.push(onSnapshot(collection(db, "users"), (s) => {
         state.users = s.docs.map(d => ({ id: d.id, ...d.data() }));
         const me = state.users.find(x => x.id === state.user.uid);
@@ -1390,19 +1353,24 @@
     }
 
     onAuthStateChanged(auth, async (user) => {
-      state.unsubs.forEach(u => u());
-      state.unsubs = [];
+      state.unsubs.forEach(u => u()); state.unsubs = [];
+      const shell = document.getElementById("app-shell");
+      const header = document.getElementById("app-header");
       const pill = document.getElementById("header-role-pill");
       const logoutBtn = document.getElementById("btn-header-logout");
       const nav = document.getElementById("bottom-nav");
 
       if (!user) {
         state.user = null; state.profile = null;
-        pill.style.display = "none"; logoutBtn.style.display = "none"; nav.classList.remove("show");
-        showView("view-landing");
+        shell.classList.add("public-mode");
+        header.style.display = "none"; nav.classList.remove("show");
+        showView("view-auth");
         return;
       }
+
       state.user = user;
+      shell.classList.remove("public-mode");
+      header.style.display = "flex";
       const snap = await getDoc(doc(db, "users", user.uid));
       if (!snap.exists()) {
         pill.style.display = "none"; logoutBtn.style.display = "inline-grid"; nav.classList.remove("show");
@@ -1411,6 +1379,7 @@
         showView("view-pending");
         return;
       }
+
       state.profile = { id: snap.id, ...snap.data() };
       logoutBtn.style.display = "inline-grid";
       pill.style.display = "inline-block";
@@ -1426,7 +1395,7 @@
         return;
       }
       if (state.profile.role === "champion") switchTab("champion", "home");
-      else switchTab("client", "home");
+      else switchTab("client", "map");
     });
   </script>
 </body>
