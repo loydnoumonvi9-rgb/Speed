@@ -1,0 +1,12 @@
+{
+  "name": "Speed",
+  "short_name": "Speed",
+  "description": "Vos courses à crédit",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0057D9",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
