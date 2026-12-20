@@ -2,144 +2,182 @@
 <html lang="fr"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Speed - Vos courses à crédit</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b2a6b"><link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#06245e"><link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 *{box-sizing:border-box;font-family:system-ui,Arial,sans-serif}
 html,body{overflow-x:hidden;max-width:100%}
-body{margin:0;background:#f6f8fc;color:#0a0a0a}
-.topbar{background:#fff;padding:18px 20px 10px;text-align:center}
-.logo{font-size:44px;font-weight:900;font-style:italic;letter-spacing:-2px;color:#0b2a6b}
-.logo span{color:#ffc400}
-.slogan{font-weight:800;color:#0a0a0a;font-size:17px}
-.illustration{margin:16px;border-radius:26px;padding:34px 18px;text-align:center;color:#fff;
-background:linear-gradient(180deg,#7ec8ff 0%,#bfe6ff 45%,#0b2a6b 46%,#1256d6 100%);box-shadow:0 14px 34px rgba(11,42,107,.25)}
-.illustration .ville{font-size:34px;letter-spacing:4px}
-.illustration .moto{font-size:92px;margin:8px 0;filter:drop-shadow(0 14px 14px rgba(0,0,0,.35))}
-.illustration .route{height:10px;background:repeating-linear-gradient(90deg,#ffc400 0 34px,transparent 34px 58px);border-radius:99px;margin-top:14px}
-main{max-width:680px;margin:auto;padding:14px 14px 115px}
-.carte{background:#fff;border-radius:22px;padding:20px;margin-bottom:14px;box-shadow:0 6px 22px rgba(11,42,107,.09);border:1px solid #edf1f7}
-h2{color:#0b2a6b;margin:4px 0 14px;font-size:21px}
-input,select{width:100%;padding:16px;margin:7px 0;border:1.5px solid #e2e8f0;border-radius:16px;font-size:16px;background:#fff}
-input:focus,select:focus{outline:3px solid #ffc40055;border-color:#1256d6}
-button{width:100%;padding:16px;margin:7px 0;border:0;border-radius:16px;background:#0b2a6b;color:#fff;font-size:16px;font-weight:900;cursor:pointer}
+body{margin:0;background:#fff;color:#0a1633}
+main{max-width:680px;margin:auto;padding:16px 18px 115px}
+.logoWrap{text-align:center;padding:26px 16px 6px}
+.logoS{font-size:54px;font-weight:900;font-style:italic;line-height:.8;color:#ffc400;
+text-shadow:3px 3px 0 #0a4fd6}
+.logo{font-size:40px;font-weight:900;font-style:italic;letter-spacing:-1.5px;color:#06245e;line-height:1}
+.logo small{display:block;font-size:11px;letter-spacing:3px;color:#0a4fd6;font-style:normal}
+.accroche{text-align:center;font-size:21px;font-weight:900;color:#06245e;margin:20px 24px 6px;line-height:1.3}
+.sousAccroche{text-align:center;color:#64748b;font-size:14px;margin:0 30px 18px}
+.photoAccueil{margin:18px -18px -16px;height:300px;position:relative;overflow:hidden;
+background:url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=1000&q=80') center/cover}
+.photoAccueil:after{content:"";position:absolute;inset:0;
+background:linear-gradient(115deg,transparent 55%,#ffc400 56%,#ffc400 68%,transparent 69%),
+linear-gradient(180deg,#ffffff 0%,transparent 22%)}
+.carte{background:#fff;border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:0 5px 20px rgba(6,36,94,.08);border:1px solid #edf1f7}
+h2{color:#06245e;margin:4px 0 6px;font-size:23px}
+.sousTitre{color:#64748b;font-size:14px;margin-bottom:16px}
+label{font-size:13px;font-weight:800;color:#334155;display:block;margin-top:10px}
+input,select{width:100%;padding:15px;margin:6px 0;border:1.5px solid #e2e8f0;border-radius:13px;font-size:16px;background:#fff}
+input:focus,select:focus{outline:3px solid #0a4fd633;border-color:#0a4fd6}
+button{width:100%;padding:16px;margin:7px 0;border:0;border-radius:13px;background:#0a4fd6;color:#fff;font-size:16px;font-weight:900;cursor:pointer}
 button:active{transform:scale(.98)}
 .jaune{background:#ffc400;color:#000}
-.blanc{background:#fff;color:#0b2a6b;border:2px solid #0b2a6b}
-.rouge{background:#dc2626}.vert{background:#16a34a}.petit{width:auto;padding:10px 13px;font-size:14px}
+.blanc{background:#fff;color:#06245e;border:1.5px solid #dbe3ef}
+.rouge{background:#dc2626}.vert{background:#16a34a}.petit{width:auto;padding:9px 13px;font-size:14px}
 .cache{display:none!important}.muet{color:#64748b;font-size:14px}
 .ligne{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid #eef2f7;flex-wrap:wrap}
 .ligne>*{min-width:0;overflow-wrap:anywhere}
-.portefeuille{background:linear-gradient(135deg,#0b2a6b,#1256d6);color:#fff;border-radius:24px;padding:22px;margin-bottom:14px;box-shadow:0 14px 32px rgba(11,42,107,.35)}
-.portefeuille .solde{font-size:40px;font-weight:900;color:#ffc400}
-.barre{height:11px;background:#ffffff40;border-radius:99px;overflow:hidden;margin:11px 0}
+.docLigne{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #edf1f7;border-radius:16px;padding:15px;margin:11px 0;box-shadow:0 4px 14px rgba(6,36,94,.06)}
+.docLigne .ico{font-size:26px;background:#eaf1ff;border-radius:12px;padding:9px}
+.docLigne input{display:none}
+.docLigne label{margin:0 0 0 auto;background:#fff;border:1.5px solid #dbe3ef;color:#0a4fd6;
+padding:9px 13px;border-radius:10px;cursor:pointer;font-size:13px;white-space:nowrap}
+.portefeuille{background:linear-gradient(135deg,#06245e,#0a2f73);color:#fff;border-radius:18px;padding:19px;margin-bottom:14px}
+.portefeuille .solde{font-size:31px;font-weight:900;float:right}
+.barre{height:9px;background:#ffffff40;border-radius:99px;overflow:hidden;margin:12px 0;clear:both}
 .barre div{height:100%;background:#ffc400;border-radius:99px}
 .grille{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mini{background:#ffffff22;border:1px solid #ffffff33;border-radius:15px;padding:12px}.mini b{font-size:19px}
+.mini{background:#ffffff22;border-radius:13px;padding:11px}.mini b{font-size:18px}
 .choix{display:flex;gap:10px}
-.choix button{background:#fff;color:#0a0a0a;border:2px solid #e2e8f0;box-shadow:0 4px 14px rgba(11,42,107,.08)}
-.choix button.actif{background:#fff8db;border-color:#ffc400}
+.choix button{background:#fff;color:#0a1633;border:1.5px solid #e2e8f0}
+.choix button.actif{background:#0a4fd6;color:#fff;border-color:#0a4fd6}
 .badge{background:#fef3c7;color:#92400e;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:900}
-#map{height:430px;border-radius:24px;margin-bottom:0;z-index:1;border:4px solid #fff;box-shadow:0 10px 28px rgba(11,42,107,.18)}
-.panneau{margin-top:-26px;position:relative;z-index:2;border-radius:26px 26px 22px 22px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.stat{background:#fff;border:1px solid #edf1f7;border-radius:18px;padding:16px;box-shadow:0 5px 16px rgba(11,42,107,.07)}
-.stat b{font-size:23px;color:#0b2a6b}
-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;padding:9px 8px 13px;z-index:60;box-shadow:0 -6px 26px rgba(11,42,107,.16);border-top:1px solid #edf1f7}
-nav button{flex:1;margin:0 3px;padding:8px 2px;font-size:11px;background:transparent;color:#64748b;border-radius:16px;line-height:1.45}
-nav button .ico{font-size:22px;display:block}
-nav button.actif{background:#fff3bf;color:#0b2a6b}
-#msg{position:fixed;top:12px;left:12px;right:12px;z-index:99;background:#000;color:#fff;padding:15px;border-radius:16px;text-align:center;font-weight:800}
+#map{height:360px;border-radius:0 0 22px 22px;margin:0 -18px;z-index:1}
+.panneau{margin-top:14px}
+.adminHead{background:linear-gradient(135deg,#04163d,#06245e);color:#fff;margin:0 -18px;padding:24px 20px 18px;border-radius:0 0 24px 24px}
+.adminHead h2{color:#fff;margin:0}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
+.stat{border-radius:16px;padding:14px;background:#fff;color:#06245e}
+.stat.bleu{background:#0a4fd6;color:#fff}.stat.jauneStat{background:#ffc400;color:#000}
+.stat b{font-size:25px;display:block}
+.avatar{width:42px;height:42px;border-radius:50%;background:#0a4fd6;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex:none}
+.avatar.jauneAv{background:#ffc400;color:#000}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;padding:8px 6px 12px;z-index:60;box-shadow:0 -6px 26px rgba(6,36,94,.14);border-top:1px solid #edf1f7}
+nav button{flex:1;margin:0 2px;padding:7px 1px;font-size:10.5px;background:transparent;color:#64748b;border-radius:14px;line-height:1.4}
+nav button .ico{font-size:21px;display:block}
+nav button.actif{background:#eaf1ff;color:#0a4fd6}
+#msg{position:fixed;top:12px;left:12px;right:12px;z-index:99;background:#000;color:#fff;padding:15px;border-radius:14px;text-align:center;font-weight:800}
 .resultat{padding:14px;border-bottom:1px solid #eef2f7;cursor:pointer}
-.doc{width:100%;border-radius:16px;margin:7px 0}
+.doc{width:100%;border-radius:14px;margin:7px 0}
 .menuGrille{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.menuGrille button{background:#fff;color:#0b2a6b;border:1.5px solid #e2e8f0;padding:20px 8px;font-size:15px;box-shadow:0 5px 16px rgba(11,42,107,.07)}
-.menuGrille .ico{font-size:30px;display:block;margin-bottom:6px}
+.menuGrille button{background:#fff;color:#06245e;border:1.5px solid #e2e8f0;padding:19px 8px;font-size:15px}
+.menuGrille .ico{font-size:29px;display:block;margin-bottom:6px}
+.retour{background:none;color:#06245e;width:auto;padding:6px 0;box-shadow:none;font-size:22px}
 </style></head><body>
 <div id="msg" class="cache"></div>
 
 <section id="accueil">
-<div class="topbar"><div class="logo">SPEED<span>⚡</span></div><div class="slogan">Vos courses à crédit</div></div>
-<div class="illustration"><div class="ville">🏙️ 🌴 🏢</div><div class="moto">🏍️</div><div class="route"></div></div>
-<main><div class="carte">
-<button class="jaune" id="btnInstall">📲 Télécharger Speed</button>
-<button onclick="voir('connexion')">Se connecter</button>
+<div class="logoWrap"><div class="logoS">S</div><div class="logo">Speed<small>COURSES À CRÉDIT</small></div></div>
+<div class="accroche">Vos courses à crédit,<br>en toute simplicité.</div>
+<p class="sousAccroche">Moto &amp; voiture à Lomé,<br>payez à la fin du cycle.</p>
+<main>
+<button onclick="voir('connexion')">Se connecter →</button>
 <button class="blanc" onclick="voir('inscription');etape(1)">Créer un compte</button>
-</div></main></section>
+<button class="blanc" id="btnInstall">📲 Télécharger Speed</button>
+<div class="photoAccueil"></div>
+</main></section>
 
-<section id="connexion" class="cache">
-<div class="topbar"><div class="logo">SPEED<span>⚡</span></div><div class="slogan">Vos courses à crédit</div></div>
-<main><div class="carte"><h2>Bon retour 👋</h2>
-<input id="cEmail" type="email" placeholder="Email"><input id="cPass" type="password" placeholder="Mot de passe">
-<button onclick="connecter()">Se connecter</button>
-<button class="blanc" onclick="oubli()">Mot de passe oublié</button>
-<button class="blanc" onclick="voir('accueil')">Retour</button></div></main></section>
+<section id="connexion" class="cache"><main>
+<button class="retour" onclick="voir('accueil')">←</button>
+<h2>Se connecter</h2><div class="sousTitre">Bon retour sur Speed</div>
+<label>Email</label><input id="cEmail" type="email" placeholder="exemple@email.com">
+<label>Mot de passe</label><input id="cPass" type="password" placeholder="••••••••">
+<button onclick="connecter()">Se connecter →</button>
+<button class="blanc" onclick="oubli()">Mot de passe oublié ?</button>
+</main></section>
 
-<section id="inscription" class="cache">
-<div class="topbar"><div class="logo">SPEED<span>⚡</span></div><div class="slogan">Vos courses à crédit</div></div>
-<main><div class="carte"><div class="muet" id="etapeTxt"></div>
-<div class="etape" data-e="1"><h2>Vos informations</h2>
-<input id="iNom" placeholder="Nom complet"><input id="iTel" placeholder="Téléphone +228...">
-<input id="iEmail" type="email" placeholder="Email"><input id="iVille" placeholder="Ville"></div>
-<div class="etape cache" data-e="2"><h2>Votre adresse</h2>
-<input id="iQuartier" placeholder="Quartier"><input id="iAdresse" placeholder="Adresse précise">
-<input id="iProfession" placeholder="Profession"></div>
-<div class="etape cache" data-e="3"><h2>📸 Documents preuves</h2>
-<label class="muet">Photo de la carte d'identité</label><input id="docId" type="file" accept="image/*">
-<label class="muet">Photo du bulletin de paye</label><input id="docPaye" type="file" accept="image/*">
-<label class="muet">Photo facture CEET / eau</label><input id="docFacture" type="file" accept="image/*"></div>
-<div class="etape cache" data-e="4"><h2>Votre plafond</h2>
+<section id="inscription" class="cache"><main>
+<button class="retour" onclick="voir('accueil')">←</button>
+<div class="muet" id="etapeTxt" style="text-align:right"></div>
+<div class="etape" data-e="1"><h2>Inscription</h2><div class="sousTitre">Créez votre compte en quelques minutes.</div>
+<label>Nom complet</label><input id="iNom" placeholder="Ex : Kossi AGBODJAN">
+<label>Téléphone</label><input id="iTel" placeholder="+228 90 12 34 56">
+<label>Email (optionnel)</label><input id="iEmail" type="email" placeholder="exemple@email.com">
+<label>Ville</label><input id="iVille" placeholder="Lomé"></div>
+<div class="etape cache" data-e="2"><h2>Votre adresse</h2><div class="sousTitre">Où habitez-vous ?</div>
+<label>Quartier</label><input id="iQuartier" placeholder="Quartier">
+<label>Adresse précise</label><input id="iAdresse" placeholder="Adresse précise">
+<label>Profession</label><input id="iProfession" placeholder="Profession"></div>
+<div class="etape cache" data-e="3"><h2>Téléversez vos documents</h2>
+<div class="sousTitre">Prenez-les en photo, ils servent à valider votre compte.</div>
+<div class="docLigne"><span class="ico">🪪</span><div><b>Carte d'identité</b><br><span class="muet" id="nomDocId">Recto / verso</span></div>
+<label for="docId">⬆ Importer</label><input id="docId" type="file" accept="image/*" onchange="nomFichier(this,'nomDocId')"></div>
+<div class="docLigne"><span class="ico">💼</span><div><b>Bulletin de paye</b><br><span class="muet" id="nomDocPaye">Dernier mois</span></div>
+<label for="docPaye">⬆ Importer</label><input id="docPaye" type="file" accept="image/*" onchange="nomFichier(this,'nomDocPaye')"></div>
+<div class="docLigne"><span class="ico">🧾</span><div><b>Facture CEET</b><br><span class="muet" id="nomDocFacture">Ou facture d'eau</span></div>
+<label for="docFacture">⬆ Importer</label><input id="docFacture" type="file" accept="image/*" onchange="nomFichier(this,'nomDocFacture')"></div></div>
+<div class="etape cache" data-e="4"><h2>Votre plafond</h2><div class="sousTitre">Choisissez votre dépôt de garantie.</div>
 <select id="iDepot"><option value="10000">Dépôt 10 000 F = plafond 20 000 F</option>
 <option value="25000">Dépôt 25 000 F = plafond 50 000 F</option></select></div>
-<div class="etape cache" data-e="5"><h2>Mot de passe</h2>
-<input id="iPass" type="password" placeholder="Créer un mot de passe">
+<div class="etape cache" data-e="5"><h2>Mot de passe</h2><div class="sousTitre">Dernière étape.</div>
+<label>Mot de passe</label><input id="iPass" type="password" placeholder="••••••••">
 <p class="muet">Votre compte sera vérifié avant activation.</p></div>
-<button class="jaune" id="btnSuivant" onclick="suivantEtape()">Suivant</button>
-<button class="blanc" onclick="voir('accueil')">Annuler</button></div></main></section>
+<button id="btnSuivant" onclick="suivantEtape()">Continuer →</button>
+</main></section>
 
-<section id="app" class="cache">
-<div class="topbar"><div class="logo" style="font-size:34px">SPEED<span>⚡</span></div></div>
-<main>
-<div class="carte"><div class="ligne"><div><b id="uNom" style="font-size:19px"></b><br><span class="muet" id="uInfos"></span></div>
+<section id="app" class="cache"><main>
+<div class="page" data-page="accueilApp">
+<div id="enteteAdmin" class="cache"><div class="adminHead">
+<div class="ligne" style="border:0;padding:0"><div><h2>Admin</h2><span class="muet" style="color:#c7d7f5">Bonjour, patron</span></div>
+<div class="avatar jauneAv" id="avatarAdmin">A</div></div>
+<div class="stats" id="statsAdmin"></div></div></div>
+
+<div id="enteteUser"><div class="ligne"><div><b id="uNom" style="font-size:19px"></b><br><span class="muet" id="uInfos"></span></div>
 <button class="petit rouge" onclick="deconnecter()">Sortir</button></div><div id="uStatut"></div></div>
 
-<div class="page" data-page="accueilApp">
-<div class="carte" id="concept"></div>
-<div id="portefeuilleClient" class="cache"><div class="portefeuille"><div>👛 Mon portefeuille Speed</div>
-<div class="muet" style="color:#c7d7f5">Dette du cycle en cours</div>
-<div class="solde" id="detteTxt">0 F</div><div class="barre"><div id="barreDette"></div></div>
+<div class="carte" id="concept" style="margin-top:14px"></div>
+
+<div id="portefeuilleClient" class="cache"><div class="portefeuille">
+<span>Dette du mois</span><span class="solde" id="detteTxt">0 F</span>
+<div class="barre"><div id="barreDette"></div></div>
 <div class="grille"><div class="mini">Plafond<br><b id="plafondTxt">0 F</b></div>
 <div class="mini">Reste disponible<br><b id="resteTxt">0 F</b></div></div>
-<div class="muet" style="color:#c7d7f5;margin-top:10px">Paiement à la clôture des 28 jours</div></div></div>
-<div id="portefeuilleChampion" class="cache"><div class="portefeuille"><div>👛 Mon portefeuille Champion</div>
-<div class="muet" style="color:#c7d7f5">Gains du cycle en cours</div>
-<div class="solde" id="gainsTxt">0 F</div>
-<div class="muet" style="color:#c7d7f5">Payés à la clôture des 28 jours</div></div>
+<div class="muet" style="color:#c7d7f5;margin-top:9px">Paiement à la clôture des 28 jours</div></div></div>
+
+<div id="portefeuilleChampion" class="cache"><div class="portefeuille">
+<span>Gains du cycle</span><span class="solde" id="gainsTxt">0 F</span>
+<div class="muet" style="color:#c7d7f5;clear:both;padding-top:8px">Payés à la clôture des 28 jours</div></div>
 <div class="carte"><button class="vert" id="btnLigne" onclick="basculerLigne()">🟢 Passer en ligne</button></div></div>
-<div id="resumeAdmin" class="cache"><div class="carte"><h2>📊 Vue d'ensemble</h2><div class="stats" id="statsAdmin"></div></div>
-<div class="carte"><h2>Gestion rapide</h2><div class="menuGrille">
+
+<div id="resumeAdmin" class="cache">
+<div class="carte"><h2 style="font-size:18px">Gestion rapide</h2><div class="menuGrille">
 <button onclick="page('validations')"><span class="ico">✅</span>Validations</button>
 <button onclick="page('clients')"><span class="ico">👥</span>Clients</button>
 <button onclick="page('champions')"><span class="ico">🏍️</span>Champions</button>
 <button onclick="page('entreprises')"><span class="ico">🏢</span>Entreprises</button>
 <button onclick="page('coursesAdmin')"><span class="ico">🛣️</span>Courses</button>
 <button onclick="page('cloture')"><span class="ico">🔒</span>Clôture</button>
-</div></div></div>
+</div></div>
+<div class="carte"><h2 style="font-size:18px">Valider les utilisateurs</h2><div id="attenteAccueil"></div></div>
+</div>
 </div>
 
 <div class="page cache" data-page="carte">
 <div id="map"></div>
-<div class="carte panneau"><h2>Où allez-vous ?</h2>
-<input id="recherche" placeholder="🔎 Rechercher un lieu à Lomé..." oninput="chercher(this.value)">
-<div id="resultats"></div><div class="muet">Ou touchez la destination directement sur la carte.</div>
-<div class="ligne"><span>📍 Départ</span><b id="departTxt">Localisation...</b></div>
-<button class="blanc" onclick="actualiserPosition()">📍 Actualiser ma position</button>
-<div class="ligne"><span>🏁 Destination</span><b id="arriveeTxt">À choisir</b></div>
-<div class="ligne"><span>Distance détectée</span><b id="kmTxt">-</b></div>
-<div class="choix"><button id="choixMoto" class="actif" onclick="vehicule('moto')">🏍️ Moto<br><span id="prixMoto">-</span></button>
-<button id="choixVoiture" onclick="vehicule('voiture')">🚗 Voiture<br><span id="prixVoiture">-</span></button></div>
-<button class="jaune" onclick="commander()">Commander ma course</button></div></div>
+<div class="panneau">
+<div class="choix"><button id="choixMoto" class="actif" onclick="vehicule('moto')">🏍️ Moto</button>
+<button id="choixVoiture" onclick="vehicule('voiture')">🚗 Voiture</button></div>
+<label>Départ</label><div class="ligne"><span>🟢 <b id="departTxt">Localisation...</b></span>
+<button class="petit blanc" onclick="actualiserPosition()">📍 Actualiser</button></div>
+<label>Destination</label>
+<input id="recherche" placeholder="🔎 Où allez-vous ?" oninput="chercher(this.value)">
+<div id="resultats"></div>
+<div class="muet">Ou touchez la destination directement sur la carte : <b id="arriveeTxt">à choisir</b></div>
+<div class="ligne"><span>Tarif</span><b><span id="prixChoisi">-</span> <span class="muet" id="kmTxt"></span></b></div>
+<div class="portefeuille"><span>Dette du mois</span><span class="solde" id="detteTxt2">0 F</span>
+<div class="barre"><div id="barreDette2"></div></div>
+<div class="muet" style="color:#c7d7f5" id="plafondTxt2"></div></div>
+<button onclick="commander()">Commander ma course →</button>
+</div></div>
 
 <div class="page cache" data-page="courses">
 <div class="carte" id="blocDispo"><h2>Courses disponibles</h2><div id="coursesDispo"></div></div>
@@ -149,27 +187,30 @@ nav button.actif{background:#fff3bf;color:#0b2a6b}
 <div class="carte"><h2>👛 Mon portefeuille</h2><div id="detailPortefeuille"></div>
 <h2>💳 Mes paiements</h2><div id="mesPaiements"></div></div></div>
 
-<div class="page cache" data-page="validations"><div class="carte"><h2>✅ En attente de validation</h2><div id="attente"></div></div></div>
+<div class="page cache" data-page="validations"><div class="carte"><h2>Valider les utilisateurs</h2><div id="attente"></div></div></div>
+
 <div class="page cache" data-page="clients"><div class="carte"><h2>👥 Clients et portefeuilles</h2>
 <input placeholder="🔎 Rechercher un client..." oninput="afficher(this.value)"><div id="listeClients"></div></div></div>
 
 <div class="page cache" data-page="champions">
 <div class="carte"><h2>🏍️ Inscrire un champion</h2>
-<input id="chNom" placeholder="Nom complet"><input id="chTel" placeholder="Téléphone">
-<input id="chEmail" type="email" placeholder="Email"><input id="chPass" placeholder="Mot de passe provisoire">
-<select id="chVehicule"><option value="moto">Moto</option><option value="voiture">Voiture</option></select>
-<input id="chPlaque" placeholder="Plaque">
+<label>Nom complet</label><input id="chNom"><label>Téléphone</label><input id="chTel">
+<label>Email</label><input id="chEmail" type="email"><label>Mot de passe provisoire</label><input id="chPass">
+<label>Véhicule</label><select id="chVehicule"><option value="moto">Moto</option><option value="voiture">Voiture</option></select>
+<label>Plaque</label><input id="chPlaque">
 <button class="jaune" onclick="creerChampion()">Créer le champion</button></div>
 <div class="carte"><h2>Mes champions</h2><div id="listeChampions"></div></div></div>
 
 <div class="page cache" data-page="entreprises">
-<div class="carte"><h2>🏢 Créer une entreprise cliente</h2>
-<input id="eNom" placeholder="Nom de l'entreprise"><input id="eEmail" placeholder="Email">
-<input id="eTel" placeholder="Téléphone"><input id="ePlafond" type="number" placeholder="Plafond mensuel (F)">
-<button class="jaune" onclick="creerEntreprise()">Créer l'entreprise</button><div id="entreprises"></div></div>
-<div class="carte"><h2>Ajouter un employé</h2><select id="empEntreprise"></select>
-<input id="empNom" placeholder="Nom de l'employé"><input id="empTel" placeholder="Téléphone">
-<input id="empEmail" type="email" placeholder="Email"><input id="empPass" placeholder="Mot de passe provisoire">
+<div class="carte"><h2>Créer une entreprise</h2>
+<label>Nom de l'entreprise</label><input id="eNom" placeholder="Ex : Transport Commerce...">
+<label>Email</label><input id="eEmail"><label>Téléphone</label><input id="eTel">
+<label>Plafond mensuel (F)</label><input id="ePlafond" type="number">
+<button class="jaune" onclick="creerEntreprise()">+ Créer l'entreprise</button><div id="entreprises"></div></div>
+<div class="carte"><h2>Ajouter un employé</h2>
+<label>Entreprise</label><select id="empEntreprise"></select>
+<label>Nom de l'employé</label><input id="empNom"><label>Téléphone</label><input id="empTel">
+<label>Email</label><input id="empEmail" type="email"><label>Mot de passe provisoire</label><input id="empPass">
 <button onclick="creerEmploye()">Créer l'employé</button></div></div>
 
 <div class="page cache" data-page="coursesAdmin"><div class="carte"><h2>🛣️ Toutes les courses</h2>
@@ -206,6 +247,7 @@ let installEvent=null;addEventListener("beforeinstallprompt",ev=>{ev.preventDefa
 async function installer(){if(installEvent){installEvent.prompt();await installEvent.userChoice;installEvent=null}
 else msg("Menu ⋮ du navigateur, puis Installer l'application")}
 $("btnInstall").onclick=installer;$("btnInstall2").onclick=installer;
+window.nomFichier=(input,id)=>{if(input.files[0])$(id).textContent="✅ "+input.files[0].name};
 window.page=nom=>{document.querySelectorAll(".page").forEach(p=>p.classList.toggle("cache",p.dataset.page!==nom));
 document.querySelectorAll("#navBas button").forEach(b=>b.classList.toggle("actif",b.dataset.page===nom));
 if(nom==="carte"){initMap();setTimeout(()=>map.invalidateSize(),250)}window.scrollTo(0,0)};
@@ -216,7 +258,8 @@ else items=[["accueilApp","🏠","Accueil"],["carte","🗺️","Commander"],["co
 $("navBas").innerHTML=items.map(i=>`<button data-page="${i[0]}" onclick="page('${i[0]}')"><span class="ico">${i[1]}</span>${i[2]}</button>`).join("");
 $("navBas").classList.remove("cache");page("accueilApp")}
 window.etape=n=>{e=n;document.querySelectorAll(".etape").forEach(x=>x.classList.toggle("cache",+x.dataset.e!==n));
-$("etapeTxt").textContent="Étape "+n+" sur 5";$("btnSuivant").textContent=n===5?"Envoyer pour vérification":"Suivant"};
+$("etapeTxt").textContent="Étape "+n+" sur 5";
+$("btnSuivant").textContent=n===3?"Envoyer pour vérification":n===5?"Créer mon compte":"Continuer →"};
 window.suivantEtape=()=>e<5?etape(e+1):inscrire();
 function compresser(input){return new Promise(res=>{const f=input.files[0];if(!f)return res("");
 const img=new Image();img.onload=()=>{const c=document.createElement("canvas");const r=Math.min(1,800/img.width);
@@ -256,15 +299,15 @@ async function calculerRoute(){if(!position||!destination)return;
 try{const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${position.lng},${position.lat};${destination.lng},${destination.lat}?overview=full&geometries=geojson`);
 const route=(await r.json()).routes[0];distanceKm=route.distance/1000;
 if(routeLine)map.removeLayer(routeLine);
-routeLine=L.geoJSON(route.geometry,{style:{color:"#1256d6",weight:6}}).addTo(map);
+routeLine=L.geoJSON(route.geometry,{style:{color:"#0a4fd6",weight:6}}).addTo(map);
 map.fitBounds(routeLine.getBounds(),{padding:[30,30]})}
 catch(err){distanceKm=map.distance([position.lat,position.lng],[destination.lat,destination.lng])/1000*1.3}
 majPrix()}
 const prixMoto=km=>Math.round(km*50),prixVoiture=km=>Math.round(km<=10?km*100:1000+(km-10)*75);
-function majPrix(){$("kmTxt").textContent=distanceKm?distanceKm.toFixed(1)+" km":"-";
-$("prixMoto").textContent=distanceKm?prixMoto(distanceKm).toLocaleString()+" F":"-";
-$("prixVoiture").textContent=distanceKm?prixVoiture(distanceKm).toLocaleString()+" F":"-"}
-window.vehicule=v=>{veh=v;$("choixMoto").classList.toggle("actif",v==="moto");$("choixVoiture").classList.toggle("actif",v==="voiture")};
+function majPrix(){const p=veh==="moto"?prixMoto(distanceKm):prixVoiture(distanceKm);
+$("prixChoisi").textContent=distanceKm?p.toLocaleString()+" F":"-";
+$("kmTxt").textContent=distanceKm?"• "+distanceKm.toFixed(1)+" km • "+(veh==="moto"?"50 F/km":"100/75 F/km"):""}
+window.vehicule=v=>{veh=v;$("choixMoto").classList.toggle("actif",v==="moto");$("choixVoiture").classList.toggle("actif",v==="voiture");majPrix()};
 const detteDe=uid=>courses.filter(c=>c.clientId===uid&&!["payee","annulee"].includes(c.statut)).reduce((s,c)=>s+(c.prix||0),0);
 const gainsDe=uid=>courses.filter(c=>c.championId===uid&&["validee","a_payer"].includes(c.statut)).reduce((s,c)=>s+(c.gainChampion||0),0);
 window.commander=async()=>{if(profil.statut!=="valide")return msg("Compte pas encore validé");
@@ -316,23 +359,38 @@ function ligneCourse(c,bouton=""){return `<div class="ligne"><div><b>${c.depart|
 <span class="badge">${c.statut}</span></div><div style="text-align:right"><b>${(c.prix||0).toLocaleString()} F</b><br>${bouton}</div></div>`}
 function lignePaiement(p){return `<div class="ligne"><span>${p.sens==="a_payer_champion"?"💸 À recevoir":"🧾 À payer"}<br>
 <span class="badge">${p.statut}</span></span><b>${p.montant.toLocaleString()} F</b></div>`}
-function conceptTexte(){if(profil.role==="admin")return "<h2>Bienvenue patron 👑</h2><p>Vous validez les clients après vérification de leurs documents, vous inscrivez vous-même les champions et les entreprises, vous suivez tous les portefeuilles, et vous clôturez le cycle tous les 28 jours. Utilisez les options en bas pour gérer la plateforme.</p>";
-if(profil.role==="champion")return "<h2>Bienvenue Champion 🏍️</h2><p>Passez en ligne pour recevoir des courses. Le client ne paie pas en cash : chaque course validée s'ajoute à votre portefeuille, payé à la clôture des 28 jours.</p>";
-if(profil.role==="employe")return "<h2>Bienvenue sur Speed ⚡</h2><p>Commandez sans payer sur le moment. Votre entreprise reçoit la facture à la clôture des 28 jours.</p>";
-return "<h2>Bienvenue sur Speed ⚡</h2><p>Roulez sans payer sur le moment. Chaque course s'ajoute à votre portefeuille, dans la limite de votre plafond. Vous payez tout à la clôture des 28 jours. Distance et prix sont calculés automatiquement.</p>"}
+function conceptTexte(){if(profil.role==="admin")return "<h2 style='font-size:18px'>Gestion de la plateforme</h2><p class='muet'>Validez les clients après vérification de leurs documents, inscrivez vous-même les champions et les entreprises, suivez tous les portefeuilles, clôturez le cycle tous les 28 jours.</p>";
+if(profil.role==="champion")return "<h2 style='font-size:18px'>Bienvenue Champion 🏍️</h2><p class='muet'>Passez en ligne pour recevoir des courses. Le client ne paie pas en cash : chaque course validée s'ajoute à votre portefeuille, payé à la clôture des 28 jours.</p>";
+if(profil.role==="employe")return "<h2 style='font-size:18px'>Bienvenue sur Speed ⚡</h2><p class='muet'>Commandez sans payer sur le moment. Votre entreprise reçoit la facture à la clôture des 28 jours.</p>";
+return "<h2 style='font-size:18px'>Bienvenue sur Speed ⚡</h2><p class='muet'>Roulez sans payer sur le moment. Chaque course s'ajoute à votre portefeuille, dans la limite de votre plafond. Vous payez tout à la clôture des 28 jours.</p>"}
+function ligneAttente(u,complet){const initiales=u.nom.split(" ").map(x=>x[0]).join("").slice(0,2).toUpperCase();
+return `<div class="ligne"><div style="display:flex;gap:11px;align-items:center">
+<div class="avatar ${complet?"":"jauneAv"}">${initiales}</div>
+<div><b>${u.nom}</b><br><span class="muet">${u.telephone||""} • ${u.ville||""}</span></div></div>
+<div><button class="petit vert" onclick="validerUser('${u.id}')">Valider</button>
+<button class="petit rouge" onclick="bloquerUser('${u.id}')">Refuser</button></div></div>
+${complet?`${u.documents?.identite?`<div>🪪 Identité<img class="doc" src="${u.documents.identite}"></div>`:""}
+${u.documents?.paye?`<div>💼 Bulletin<img class="doc" src="${u.documents.paye}"></div>`:""}
+${u.documents?.facture?`<div>🧾 Facture<img class="doc" src="${u.documents.facture}"></div>`:""}`:""}`}
 window.afficher=(recherche="")=>{if(!profil)return;$("uNom").textContent=profil.nom;
 $("uInfos").textContent=(profil.telephone||"")+" "+(profil.ville||"");
 $("uStatut").innerHTML=profil.statut==="valide"?'<span class="badge">✅ Compte actif</span>':'<span class="badge">⏳ '+profil.statut+"</span>";
 $("concept").innerHTML=conceptTexte();
 const client=["particulier","employe"].includes(profil.role);
+$("enteteAdmin").classList.toggle("cache",profil.role!=="admin");
+$("enteteUser").classList.toggle("cache",profil.role==="admin");
 $("portefeuilleClient").classList.toggle("cache",!client);
 $("portefeuilleChampion").classList.toggle("cache",profil.role!=="champion");
 $("resumeAdmin").classList.toggle("cache",profil.role!=="admin");
 $("blocDispo").classList.toggle("cache",profil.role!=="champion");
-const d=detteDe(moi.uid);$("detteTxt").textContent=d.toLocaleString()+" F";
+if(profil.nom)$("avatarAdmin").textContent=profil.nom[0].toUpperCase();
+const d=detteDe(moi.uid);
+$("detteTxt").textContent=d.toLocaleString()+" F";$("detteTxt2").textContent=d.toLocaleString()+" F";
 $("plafondTxt").textContent=profil.role==="employe"?"Entreprise":(profil.plafond||0).toLocaleString()+" F";
+$("plafondTxt2").textContent="Plafond "+(profil.plafond||0).toLocaleString()+" F";
 $("resteTxt").textContent=profil.role==="employe"?"-":Math.max(0,(profil.plafond||0)-d).toLocaleString()+" F";
-$("barreDette").style.width=(profil.plafond?Math.min(100,d/profil.plafond*100):0)+"%";
+const pct=profil.plafond?Math.min(100,d/profil.plafond*100):0;
+$("barreDette").style.width=pct+"%";$("barreDette2").style.width=pct+"%";
 $("gainsTxt").textContent=gainsDe(moi.uid).toLocaleString()+" F";
 $("detailPortefeuille").innerHTML=profil.role==="champion"
 ?`<div class="ligne"><span>Gains du cycle</span><b>${gainsDe(moi.uid).toLocaleString()} F</b></div>
@@ -355,24 +413,20 @@ $("coursesDispo").innerHTML=courses.filter(c=>c.statut==="en_attente"&&c.type===
 .map(c=>ligneCourse(c,`<button class="petit jaune" onclick="accepter('${c.id}')">Accepter</button>`)).join("")||'<p class="muet">Aucune course disponible.</p>';
 const valides=courses.filter(c=>["validee","a_payer"].includes(c.statut));
 $("statsAdmin").innerHTML=`
-<div class="stat">À encaisser<br><b>${valides.reduce((s,c)=>s+c.prix,0).toLocaleString()} F</b></div>
-<div class="stat">Champions à payer<br><b>${valides.reduce((s,c)=>s+c.gainChampion,0).toLocaleString()} F</b></div>
-<div class="stat">Ma commission<br><b>${valides.reduce((s,c)=>s+c.commission,0).toLocaleString()} F</b></div>
-<div class="stat">Courses<br><b>${courses.length}</b></div>
-<div class="stat">Clients<br><b>${users.filter(u=>u.role==="particulier").length}</b></div>
-<div class="stat">En attente<br><b>${users.filter(u=>u.statut==="en_attente").length}</b></div>
-<div class="stat">Champions en ligne<br><b>${users.filter(u=>u.role==="champion"&&u.enLigne).length}</b></div>
-<div class="stat">Entreprises<br><b>${entreprises.length}</b></div>`;
-$("attente").innerHTML=users.filter(u=>u.statut==="en_attente").map(u=>`<div class="carte"><b>${u.nom}</b><br>
-<span class="muet">${u.telephone} • ${u.ville} • ${u.profession||""} • plafond ${(u.plafond||0).toLocaleString()} F</span>
-${u.documents?.identite?`<div>🪪 Identité<img class="doc" src="${u.documents.identite}"></div>`:""}
-${u.documents?.paye?`<div>💼 Bulletin<img class="doc" src="${u.documents.paye}"></div>`:""}
-${u.documents?.facture?`<div>🧾 Facture<img class="doc" src="${u.documents.facture}"></div>`:""}
-<button class="vert" onclick="validerUser('${u.id}')">✅ Valider</button>
-<button class="rouge" onclick="bloquerUser('${u.id}')">Refuser</button></div>`).join("")||'<p class="muet">Personne en attente.</p>';
+<div class="stat bleu">👥 Utilisateurs<b>${users.length}</b></div>
+<div class="stat jauneStat">⏳ En attente<b>${users.filter(u=>u.statut==="en_attente").length}</b></div>
+<div class="stat">🏢 Entreprises<b>${entreprises.length}</b></div>
+<div class="stat">À encaisser<b>${valides.reduce((s,c)=>s+c.prix,0).toLocaleString()} F</b></div>
+<div class="stat">Champions à payer<b>${valides.reduce((s,c)=>s+c.gainChampion,0).toLocaleString()} F</b></div>
+<div class="stat">Ma commission<b>${valides.reduce((s,c)=>s+c.commission,0).toLocaleString()} F</b></div>`;
+const enAttente=users.filter(u=>u.statut==="en_attente");
+$("attente").innerHTML=enAttente.map(u=>ligneAttente(u,true)).join("")||'<p class="muet">Personne en attente.</p>';
+$("attenteAccueil").innerHTML=enAttente.slice(0,3).map(u=>ligneAttente(u,false)).join("")||'<p class="muet">Personne en attente.</p>';
 $("listeClients").innerHTML=users.filter(u=>["particulier","employe"].includes(u.role)&&u.nom.toLowerCase().includes(recherche.toLowerCase()))
-.map(u=>`<div class="ligne"><div><b>${u.nom}</b> <span class="badge">${u.statut}</span><br>
-<span class="muet">${u.telephone||""} • 👛 ${detteDe(u.id).toLocaleString()} F / ${(u.plafond||0).toLocaleString()} F</span></div>
+.map(u=>`<div class="ligne"><div style="display:flex;gap:11px;align-items:center">
+<div class="avatar">${u.nom.split(" ").map(x=>x[0]).join("").slice(0,2).toUpperCase()}</div>
+<div><b>${u.nom}</b> <span class="badge">${u.statut}</span><br>
+<span class="muet">${u.telephone||""} • 👛 ${detteDe(u.id).toLocaleString()} F / ${(u.plafond||0).toLocaleString()} F</span></div></div>
 <div><button class="petit" onclick="changerPlafond('${u.id}')">Plafond</button>
 ${u.statut==="bloque"?`<button class="petit vert" onclick="debloquerUser('${u.id}')">Débloquer</button>`
 :`<button class="petit rouge" onclick="bloquerUser('${u.id}')">Bloquer</button>`}</div></div>`).join("");
