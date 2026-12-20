@@ -1,12 +1,19 @@
 {
-  "name": "Speed",
+  "name": "Speed - Vos courses à crédit",
   "short_name": "Speed",
-  "description": "Vos courses à crédit",
-  "start_url": "./index.html",
+  "description": "Vos courses à crédit, payez à la clôture des 28 jours",
+  "start_url": ".",
+  "scope": ".",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#ffffff",
-  "theme_color": "#0057D9",
+  "theme_color": "#0b2a6b",
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }
