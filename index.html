@@ -7,43 +7,45 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 *{box-sizing:border-box;font-family:system-ui,Arial,sans-serif}
+html,body{overflow-x:hidden;max-width:100%}
 body{margin:0;background:#e9eef6;color:#0f172a}
 .hero{background:radial-gradient(circle at 85% 15%,#ffc40055,transparent 35%),linear-gradient(160deg,#050f2e,#0b2a6b 55%,#1256d6);color:#fff;padding:46px 22px 38px;text-align:center;border-radius:0 0 34px 34px;box-shadow:0 14px 34px rgba(5,15,46,.35)}
-.logo{font-size:58px;font-weight:900;font-style:italic;letter-spacing:-2px;text-shadow:0 4px 18px rgba(0,0,0,.35)}
-.logo span{color:#ffc400}.slogan{font-size:19px;font-weight:700;opacity:.96}
-.moto{font-size:76px;margin:18px 0 4px;filter:drop-shadow(0 12px 14px rgba(0,0,0,.35))}
-main{max-width:680px;margin:auto;padding:18px 14px 90px}
+.logo{font-size:58px;font-weight:900;font-style:italic;letter-spacing:-2px}.logo span{color:#ffc400}
+.slogan{font-size:19px;font-weight:700}.moto{font-size:76px;margin:18px 0 4px}
+main{max-width:680px;margin:auto;padding:18px 14px 110px}
 .carte{background:#fff;border-radius:24px;padding:22px;margin-bottom:16px;box-shadow:0 10px 30px rgba(11,42,107,.12)}
 h2{color:#0b2a6b;margin:4px 0 14px;font-size:22px}
 input,select{width:100%;padding:16px;margin:7px 0;border:1.5px solid #dbe3ef;border-radius:16px;font-size:16px;background:#fbfdff}
-input:focus,select:focus{outline:3px solid #ffc40066;border-color:#1256d6}
-button{width:100%;padding:17px;margin:8px 0;border:0;border-radius:16px;background:linear-gradient(135deg,#0b2a6b,#1256d6);color:#fff;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(11,42,107,.25)}
+button{width:100%;padding:17px;margin:8px 0;border:0;border-radius:16px;background:linear-gradient(135deg,#0b2a6b,#1256d6);color:#fff;font-size:16px;font-weight:900;cursor:pointer}
 button:active{transform:scale(.98)}
-.jaune{background:linear-gradient(135deg,#ffd84d,#ffc400);color:#000;box-shadow:0 10px 24px rgba(255,196,0,.45)}
-.blanc{background:#fff;color:#0b2a6b;border:2px solid #0b2a6b;box-shadow:none}
-.rouge{background:#dc2626}.vert{background:#16a34a}
-.petit{width:auto;padding:10px 13px;font-size:14px}
+.jaune{background:linear-gradient(135deg,#ffd84d,#ffc400);color:#000}
+.blanc{background:#fff;color:#0b2a6b;border:2px solid #0b2a6b}
+.rouge{background:#dc2626}.vert{background:#16a34a}.petit{width:auto;padding:10px 13px;font-size:14px}
 .cache{display:none!important}.muet{color:#64748b;font-size:14px}
-.ligne{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid #e8eef7}
+.ligne{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid #e8eef7;flex-wrap:wrap}
+.ligne>*{min-width:0;overflow-wrap:anywhere}
 .portefeuille{background:radial-gradient(circle at 90% 0%,#ffc40066,transparent 38%),linear-gradient(135deg,#050f2e,#0b2a6b 55%,#1256d6);color:#fff;border-radius:26px;padding:24px;margin-bottom:16px;box-shadow:0 16px 36px rgba(11,42,107,.40)}
-.portefeuille .solde{font-size:42px;font-weight:900;color:#ffc400;letter-spacing:-1px}
+.portefeuille .solde{font-size:42px;font-weight:900;color:#ffc400}
 .barre{height:12px;background:#ffffff40;border-radius:99px;overflow:hidden;margin:12px 0}
-.barre div{height:100%;background:linear-gradient(90deg,#ffd84d,#ffc400);border-radius:99px}
+.barre div{height:100%;background:#ffc400;border-radius:99px}
 .grille{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mini{background:#ffffff22;border:1px solid #ffffff33;border-radius:16px;padding:13px}.mini b{font-size:20px}
-.choix{display:flex;gap:10px}.choix button{background:#eef2f7;color:#0f172a;border:2px solid transparent;box-shadow:none}
-.choix button.actif{background:#fff8db;border-color:#ffc400;box-shadow:0 8px 20px rgba(255,196,0,.35)}
+.choix{display:flex;gap:10px}.choix button{background:#eef2f7;color:#0f172a;border:2px solid transparent}
+.choix button.actif{background:#fff8db;border-color:#ffc400}
 .badge{background:#fef3c7;color:#92400e;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:900}
-#map{height:420px;border-radius:24px;margin-bottom:16px;z-index:1;box-shadow:0 12px 32px rgba(11,42,107,.22);border:4px solid #fff}
+#map{height:420px;border-radius:24px;margin-bottom:16px;z-index:1;border:4px solid #fff;box-shadow:0 12px 32px rgba(11,42,107,.22)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.stat{background:linear-gradient(145deg,#eaf1ff,#fff);border-radius:18px;padding:16px;box-shadow:inset 0 0 0 1px #dbeafe}
-.stat b{font-size:23px;color:#0b2a6b}
-.onglets{display:flex;gap:7px;overflow-x:auto;padding-bottom:9px}
-.onglets button{width:auto;white-space:nowrap;background:#fff;color:#0b2a6b;padding:12px 16px;box-shadow:0 5px 16px rgba(11,42,107,.12)}
-.onglets button.actif{background:#ffc400;color:#000}
-#msg{position:fixed;top:12px;left:12px;right:12px;z-index:99;background:#000;color:#fff;padding:15px;border-radius:16px;text-align:center;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.stat{background:linear-gradient(145deg,#eaf1ff,#fff);border-radius:18px;padding:16px}.stat b{font-size:23px;color:#0b2a6b}
+nav{position:fixed;left:10px;right:10px;bottom:10px;background:#050f2e;border-radius:24px;display:flex;padding:8px;z-index:60;box-shadow:0 14px 36px rgba(0,0,0,.40)}
+nav button{flex:1;margin:0 3px;padding:10px 2px;font-size:11px;background:transparent;color:#c7d7f5;border-radius:16px;line-height:1.5}
+nav button .ico{font-size:21px;display:block}
+nav button.actif{background:#ffc400;color:#000}
+#msg{position:fixed;top:12px;left:12px;right:12px;z-index:99;background:#000;color:#fff;padding:15px;border-radius:16px;text-align:center;font-weight:800}
 .resultat{padding:14px;border-bottom:1px solid #e8eef7;cursor:pointer}
-.doc{width:100%;border-radius:16px;margin:7px 0;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.doc{width:100%;border-radius:16px;margin:7px 0}
+.menuGrille{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.menuGrille button{background:#fff;color:#0b2a6b;border:2px solid #e2e8f0;padding:20px 8px;font-size:15px}
+.menuGrille .ico{font-size:30px;display:block;margin-bottom:6px}
 </style></head><body>
 <div id="msg" class="cache"></div>
 
@@ -86,60 +88,68 @@ button:active{transform:scale(.98)}
 <section id="app" class="cache"><main>
 <div class="carte"><div class="ligne"><div><b id="uNom" style="font-size:19px"></b><br><span class="muet" id="uInfos"></span></div>
 <button class="petit rouge" onclick="deconnecter()">Sortir</button></div><div id="uStatut"></div></div>
-<div class="carte" id="concept"></div>
 
-<div id="zoneClient" class="cache">
-<div class="portefeuille"><div>👛 Mon portefeuille Speed</div>
+<div class="page" data-page="accueilApp">
+<div class="carte" id="concept"></div>
+<div id="portefeuilleClient" class="cache"><div class="portefeuille"><div>👛 Mon portefeuille Speed</div>
 <div class="muet" style="color:#c7d7f5">Dette du cycle en cours</div>
-<div class="solde" id="detteTxt">0 F</div>
-<div class="barre"><div id="barreDette"></div></div>
+<div class="solde" id="detteTxt">0 F</div><div class="barre"><div id="barreDette"></div></div>
 <div class="grille"><div class="mini">Plafond<br><b id="plafondTxt">0 F</b></div>
 <div class="mini">Reste disponible<br><b id="resteTxt">0 F</b></div></div>
-<div style="margin-top:10px" class="muet"><span style="color:#c7d7f5">Paiement à la clôture des 28 jours</span></div></div>
+<div class="muet" style="color:#c7d7f5;margin-top:10px">Paiement à la clôture des 28 jours</div></div></div>
+<div id="portefeuilleChampion" class="cache"><div class="portefeuille"><div>👛 Mon portefeuille Champion</div>
+<div class="muet" style="color:#c7d7f5">Gains du cycle en cours</div>
+<div class="solde" id="gainsTxt">0 F</div>
+<div class="muet" style="color:#c7d7f5">Payés à la clôture des 28 jours</div></div>
+<div class="carte"><button class="vert" id="btnLigne" onclick="basculerLigne()">🟢 Passer en ligne</button></div></div>
+<div id="resumeAdmin" class="cache"><div class="carte"><h2>📊 Vue d'ensemble</h2><div class="stats" id="statsAdmin"></div></div>
+<div class="carte"><h2>Gestion rapide</h2><div class="menuGrille">
+<button onclick="page('validations')"><span class="ico">✅</span>Validations</button>
+<button onclick="page('clients')"><span class="ico">👥</span>Clients</button>
+<button onclick="page('champions')"><span class="ico">🏍️</span>Champions</button>
+<button onclick="page('entreprises')"><span class="ico">🏢</span>Entreprises</button>
+<button onclick="page('coursesAdmin')"><span class="ico">🛣️</span>Courses</button>
+<button onclick="page('cloture')"><span class="ico">🔒</span>Clôture</button>
+</div></div></div>
+</div>
+
+<div class="page cache" data-page="carte">
 <div id="map"></div>
 <div class="carte"><h2>Où allez-vous ?</h2>
 <input id="recherche" placeholder="🔎 Rechercher un lieu à Lomé..." oninput="chercher(this.value)">
 <div id="resultats"></div><div class="muet">Ou touchez la destination directement sur la carte.</div>
-<div class="ligne"><span>📍 Départ</span><b>Ma position</b></div>
+<div class="ligne"><span>📍 Départ</span><b id="departTxt">Localisation...</b></div>
+<button class="blanc" onclick="actualiserPosition()">📍 Actualiser ma position</button>
 <div class="ligne"><span>🏁 Destination</span><b id="arriveeTxt">À choisir</b></div>
 <div class="ligne"><span>Distance détectée</span><b id="kmTxt">-</b></div>
 <div class="choix"><button id="choixMoto" class="actif" onclick="vehicule('moto')">🏍️ Moto<br><span id="prixMoto">-</span></button>
 <button id="choixVoiture" onclick="vehicule('voiture')">🚗 Voiture<br><span id="prixVoiture">-</span></button></div>
-<button class="jaune" onclick="commander()">Commander ma course</button></div>
-<div class="carte"><h2>🧾 Mon historique</h2><div id="mesCourses"></div>
+<button class="jaune" onclick="commander()">Commander ma course</button></div></div>
+
+<div class="page cache" data-page="courses">
+<div class="carte" id="blocDispo"><h2>Courses disponibles</h2><div id="coursesDispo"></div></div>
+<div class="carte"><h2>🧾 Mon historique</h2><div id="mesCourses"></div></div></div>
+
+<div class="page cache" data-page="portefeuille">
+<div class="carte"><h2>👛 Mon portefeuille</h2><div id="detailPortefeuille"></div>
 <h2>💳 Mes paiements</h2><div id="mesPaiements"></div></div></div>
 
-<div id="zoneChampion" class="cache">
-<div class="portefeuille"><div>👛 Mon portefeuille Champion</div>
-<div class="muet" style="color:#c7d7f5">Gains du cycle en cours</div>
-<div class="solde" id="gainsTxt">0 F</div>
-<div class="muet" style="color:#c7d7f5">Payés à la clôture des 28 jours</div></div>
-<div class="carte"><button class="vert" id="btnLigne" onclick="basculerLigne()">🟢 Passer en ligne</button></div>
-<div class="carte"><h2>Courses disponibles</h2><div id="coursesDispo"></div></div>
-<div class="carte"><h2>🧾 Mon historique</h2><div id="coursesChampion"></div>
-<h2>💳 Mes paiements</h2><div id="paiementsChampion"></div></div></div>
+<div class="page cache" data-page="validations"><div class="carte"><h2>✅ En attente de validation</h2><div id="attente"></div></div></div>
 
-<div id="zoneAdmin" class="cache">
-<div class="onglets">
-<button class="actif" onclick="ongletAdmin('vue',this)">📊 Vue d'ensemble</button>
-<button onclick="ongletAdmin('validations',this)">✅ Validations</button>
-<button onclick="ongletAdmin('clients',this)">👥 Clients</button>
-<button onclick="ongletAdmin('champions',this)">🏍️ Champions</button>
-<button onclick="ongletAdmin('entreprises',this)">🏢 Entreprises</button>
-<button onclick="ongletAdmin('courses',this)">🛣️ Courses</button>
-<button onclick="ongletAdmin('cloture',this)">🔒 Clôture</button></div>
-<div class="adminTab" id="tab-vue"><div class="carte"><h2>Vue d'ensemble</h2><div class="stats" id="statsAdmin"></div></div></div>
-<div class="adminTab cache" id="tab-validations"><div class="carte"><h2>En attente de validation</h2><div id="attente"></div></div></div>
-<div class="adminTab cache" id="tab-clients"><div class="carte"><h2>Clients et portefeuilles</h2>
-<input placeholder="🔎 Rechercher..." oninput="afficher(this.value)"><div id="listeClients"></div></div></div>
-<div class="adminTab cache" id="tab-champions"><div class="carte"><h2>Inscrire un champion</h2>
+<div class="page cache" data-page="clients"><div class="carte"><h2>👥 Clients et portefeuilles</h2>
+<input placeholder="🔎 Rechercher un client..." oninput="afficher(this.value)"><div id="listeClients"></div></div></div>
+
+<div class="page cache" data-page="champions">
+<div class="carte"><h2>🏍️ Inscrire un champion</h2>
 <input id="chNom" placeholder="Nom complet"><input id="chTel" placeholder="Téléphone">
 <input id="chEmail" type="email" placeholder="Email"><input id="chPass" placeholder="Mot de passe provisoire">
 <select id="chVehicule"><option value="moto">Moto</option><option value="voiture">Voiture</option></select>
 <input id="chPlaque" placeholder="Plaque">
 <button class="jaune" onclick="creerChampion()">Créer le champion</button></div>
 <div class="carte"><h2>Mes champions</h2><div id="listeChampions"></div></div></div>
-<div class="adminTab cache" id="tab-entreprises"><div class="carte"><h2>Créer une entreprise cliente</h2>
+
+<div class="page cache" data-page="entreprises">
+<div class="carte"><h2>🏢 Créer une entreprise cliente</h2>
 <input id="eNom" placeholder="Nom de l'entreprise"><input id="eEmail" placeholder="Email">
 <input id="eTel" placeholder="Téléphone"><input id="ePlafond" type="number" placeholder="Plafond mensuel (F)">
 <button class="jaune" onclick="creerEntreprise()">Créer l'entreprise</button><div id="entreprises"></div></div>
@@ -147,13 +157,24 @@ button:active{transform:scale(.98)}
 <input id="empNom" placeholder="Nom de l'employé"><input id="empTel" placeholder="Téléphone">
 <input id="empEmail" type="email" placeholder="Email"><input id="empPass" placeholder="Mot de passe provisoire">
 <button onclick="creerEmploye()">Créer l'employé</button></div></div>
-<div class="adminTab cache" id="tab-courses"><div class="carte"><h2>Toutes les courses</h2><div id="toutesCourses"></div></div></div>
-<div class="adminTab cache" id="tab-cloture"><div class="carte"><h2>Clôture des 28 jours</h2>
-<div id="resumeCloture"></div>
-<button class="rouge" onclick="cloturer()">🔒 Clôturer le cycle et générer les paiements</button></div>
-<div class="carte"><h2>Paiements</h2><div id="listePaiements"></div></div></div>
-</div>
-</main></section>
+
+<div class="page cache" data-page="coursesAdmin"><div class="carte"><h2>🛣️ Toutes les courses</h2>
+<select id="filtreCourse" onchange="afficher()"><option value="">Toutes</option><option value="en_attente">En attente</option>
+<option value="acceptee">Acceptées</option><option value="terminee">Terminées</option>
+<option value="validee">Validées</option><option value="a_payer">À payer</option></select>
+<div id="toutesCourses"></div></div></div>
+
+<div class="page cache" data-page="cloture">
+<div class="carte"><h2>🔒 Clôture des 28 jours</h2><div id="resumeCloture"></div>
+<button class="rouge" onclick="cloturer()">Clôturer le cycle et générer les paiements</button></div>
+<div class="carte"><h2>💳 Paiements</h2><div id="listePaiements"></div></div></div>
+
+<div class="page cache" data-page="compte"><div class="carte"><h2>👤 Mon compte</h2><div id="detailCompte"></div>
+<button class="jaune" id="btnInstall2">📲 Télécharger Speed</button>
+<button class="rouge" onclick="deconnecter()">Se déconnecter</button></div></div>
+</main>
+<nav id="navBas" class="cache"></nav>
+</section>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -164,12 +185,22 @@ const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 const auth2=getAuth(initializeApp(cfg,"secondaire"));
 const $=id=>document.getElementById(id);
 let moi=null,profil=null,veh="moto",e=1,users=[],courses=[],entreprises=[],paiements=[];
-let map=null,moiMarker=null,destMarker=null,routeLine=null,position=null,destination=null,distanceKm=0,enLigne=false;
+let map=null,moiMarker=null,destMarker=null,routeLine=null,position=null,destination=null,distanceKm=0,enLigne=false,positionVerrouillee=false;
 window.voir=id=>["accueil","connexion","inscription","app"].forEach(x=>$(x).classList.toggle("cache",x!==id));
 function msg(t){$("msg").textContent=t;$("msg").classList.remove("cache");setTimeout(()=>$("msg").classList.add("cache"),4500)}
 let installEvent=null;addEventListener("beforeinstallprompt",ev=>{ev.preventDefault();installEvent=ev});
-$("btnInstall").onclick=async()=>{if(installEvent){installEvent.prompt();await installEvent.userChoice;installEvent=null}
-else msg("Menu ⋮ du navigateur, puis Installer l'application")};
+async function installer(){if(installEvent){installEvent.prompt();await installEvent.userChoice;installEvent=null}
+else msg("Menu ⋮ du navigateur, puis Installer l'application")}
+$("btnInstall").onclick=installer;$("btnInstall2").onclick=installer;
+window.page=nom=>{document.querySelectorAll(".page").forEach(p=>p.classList.toggle("cache",p.dataset.page!==nom));
+document.querySelectorAll("#navBas button").forEach(b=>b.classList.toggle("actif",b.dataset.page===nom));
+if(nom==="carte"){initMap();setTimeout(()=>map.invalidateSize(),250)}window.scrollTo(0,0)};
+function construireNav(){let items=[];
+if(profil.role==="admin")items=[["accueilApp","🏠","Accueil"],["validations","✅","Valider"],["clients","👥","Clients"],["champions","🏍️","Champions"],["entreprises","🏢","Entreprises"],["cloture","🔒","Clôture"]];
+else if(profil.role==="champion")items=[["accueilApp","🏠","Accueil"],["courses","🏍️","Courses"],["portefeuille","👛","Portefeuille"],["compte","👤","Compte"]];
+else items=[["accueilApp","🏠","Accueil"],["carte","🗺️","Commander"],["courses","🧾","Historique"],["portefeuille","👛","Portefeuille"],["compte","👤","Compte"]];
+$("navBas").innerHTML=items.map(i=>`<button data-page="${i[0]}" onclick="page('${i[0]}')"><span class="ico">${i[1]}</span>${i[2]}</button>`).join("");
+$("navBas").classList.remove("cache");page("accueilApp")}
 window.etape=n=>{e=n;document.querySelectorAll(".etape").forEach(x=>x.classList.toggle("cache",+x.dataset.e!==n));
 $("etapeTxt").textContent="Étape "+n+" sur 5";$("btnSuivant").textContent=n===5?"Envoyer pour vérification":"Suivant"};
 window.suivantEtape=()=>e<5?etape(e+1):inscrire();
@@ -187,14 +218,18 @@ role:"particulier",statut:"en_attente",depot,plafond:depot===10000?20000:50000,d
 documents,createdAt:serverTimestamp()});msg("Compte créé ✅ En attente de vérification")}catch(err){msg(err.message)}}
 window.connecter=async()=>{try{await signInWithEmailAndPassword(auth,$("cEmail").value,$("cPass").value)}catch(err){msg(err.message)}};
 window.oubli=async()=>{try{await sendPasswordResetEmail(auth,$("cEmail").value);msg("Email envoyé")}catch(err){msg(err.message)}};
-window.deconnecter=()=>signOut(auth);
+window.deconnecter=()=>{$("navBas").classList.add("cache");signOut(auth)};
 function initMap(){if(map)return;map=L.map("map").setView([6.137,1.222],13);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}).addTo(map);
 map.on("click",ev=>choisirDestination(ev.latlng.lat,ev.latlng.lng,"Point sur la carte"));
-navigator.geolocation.watchPosition(p=>{position={lat:p.coords.latitude,lng:p.coords.longitude};
-if(!moiMarker){moiMarker=L.marker([position.lat,position.lng]).addTo(map).bindPopup("Vous êtes ici 📍");map.setView([position.lat,position.lng],15)}
+navigator.geolocation.watchPosition(p=>{
+if(positionVerrouillee)return;
+position={lat:p.coords.latitude,lng:p.coords.longitude};positionVerrouillee=true;
+$("departTxt").textContent="Ma position 🔒";
+if(!moiMarker){moiMarker=L.marker([position.lat,position.lng]).addTo(map).bindPopup("Départ 📍");map.setView([position.lat,position.lng],15)}
 else moiMarker.setLatLng([position.lat,position.lng]);
-if(destination)calculerRoute()},()=>msg("Activez la localisation GPS"),{enableHighAccuracy:true})}
+if(destination)calculerRoute()},()=>msg("Activez la localisation GPS"),{enableHighAccuracy:true,maximumAge:60000})}
+window.actualiserPosition=()=>{positionVerrouillee=false;$("departTxt").textContent="Localisation...";msg("Position actualisée, prix recalculé une seule fois")};
 let timer=null;
 window.chercher=q=>{clearTimeout(timer);if(q.length<3)return $("resultats").innerHTML="";
 timer=setTimeout(async()=>{const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=tg&q="+encodeURIComponent(q+" Lomé"));
@@ -216,8 +251,8 @@ function majPrix(){$("kmTxt").textContent=distanceKm?distanceKm.toFixed(1)+" km"
 $("prixMoto").textContent=distanceKm?prixMoto(distanceKm).toLocaleString()+" F":"-";
 $("prixVoiture").textContent=distanceKm?prixVoiture(distanceKm).toLocaleString()+" F":"-"}
 window.vehicule=v=>{veh=v;$("choixMoto").classList.toggle("actif",v==="moto");$("choixVoiture").classList.toggle("actif",v==="voiture")};
-const detteDe=uid=>courses.filter(c=>c.clientId===uid&&!["payee","annulee"].includes(c.statut)).reduce((s,c)=>s+c.prix,0);
-const gainsDe=uid=>courses.filter(c=>c.championId===uid&&["validee","a_payer"].includes(c.statut)).reduce((s,c)=>s+c.gainChampion,0);
+const detteDe=uid=>courses.filter(c=>c.clientId===uid&&!["payee","annulee"].includes(c.statut)).reduce((s,c)=>s+(c.prix||0),0);
+const gainsDe=uid=>courses.filter(c=>c.championId===uid&&["validee","a_payer"].includes(c.statut)).reduce((s,c)=>s+(c.gainChampion||0),0);
 window.commander=async()=>{if(profil.statut!=="valide")return msg("Compte pas encore validé");
 if(!destination||!distanceKm)return msg("Choisissez votre destination sur la carte");
 const p=veh==="moto"?prixMoto(distanceKm):prixVoiture(distanceKm);
@@ -227,16 +262,15 @@ entrepriseId:profil.entrepriseId||null,type:veh,depart:"Ma position",arrivee:des
 departLat:position.lat,departLng:position.lng,arriveeLat:destination.lat,arriveeLng:destination.lng,
 km:+distanceKm.toFixed(2),prix:p,commission:Math.round(p*0.10),gainChampion:p-Math.round(p*0.10),
 statut:"en_attente",valideClient:false,valideChampion:false,cycleId:"cycle-en-cours",createdAt:serverTimestamp()});
-msg("Course commandée ✅ Recherche d'un champion...")};
+msg("Course commandée ✅ Recherche d'un champion...");page("courses")};
 window.basculerLigne=async()=>{enLigne=!enLigne;$("btnLigne").textContent=enLigne?"🔴 Passer hors ligne":"🟢 Passer en ligne";
 await updateDoc(doc(db,"users",moi.uid),{enLigne})};
 window.accepter=async id=>{await updateDoc(doc(db,"courses",id),{championId:moi.uid,championNom:profil.nom,statut:"acceptee"});msg("Course acceptée")};
 window.terminer=async id=>{await updateDoc(doc(db,"courses",id),{statut:"terminee",valideChampion:true});msg("Le client doit valider la fin")};
 window.validerCourse=async id=>{await updateDoc(doc(db,"courses",id),{statut:"validee",valideClient:true});msg("✅ Validée, ajoutée à votre portefeuille")};
-window.ongletAdmin=(nom,btn)=>{document.querySelectorAll(".adminTab").forEach(x=>x.classList.add("cache"));
-$("tab-"+nom).classList.remove("cache");document.querySelectorAll(".onglets button").forEach(b=>b.classList.remove("actif"));btn.classList.add("actif")};
 window.validerUser=async id=>{await updateDoc(doc(db,"users",id),{statut:"valide"});msg("Validé ✅")};
 window.bloquerUser=async id=>{await updateDoc(doc(db,"users",id),{statut:"bloque"});msg("Bloqué")};
+window.debloquerUser=async id=>{await updateDoc(doc(db,"users",id),{statut:"valide"});msg("Débloqué ✅")};
 window.changerPlafond=async id=>{const p=prompt("Nouveau plafond (F)");if(p)await updateDoc(doc(db,"users",id),{plafond:+p})};
 async function creerCompte(email,pass,data){const cred=await createUserWithEmailAndPassword(auth2,email,pass);
 await setDoc(doc(db,"users",cred.user.uid),{...data,email,statut:"valide",detteCycle:0,createdAt:serverTimestamp()});await signOut(auth2)}
@@ -261,39 +295,50 @@ cycleId:"cycle-en-cours",montant:parChampion[uid],sens:"a_payer_champion",statut
 for(const c of aFacturer)await updateDoc(doc(db,"courses",c.id),{statut:"a_payer"});
 await addDoc(collection(db,"cycles"),{dateDebut:null,dateFin:serverTimestamp(),statut:"cloture",
 total:aFacturer.reduce((s,c)=>s+c.prix,0),commission:aFacturer.reduce((s,c)=>s+c.commission,0)});
-msg("Cycle clôturé 🔒 Paiements générés dans les portefeuilles")};
+msg("Cycle clôturé 🔒 Paiements générés")};
 window.marquerPaye=async id=>{await updateDoc(doc(db,"paiements",id),{statut:"paye",datePaiement:serverTimestamp()});msg("Marqué payé ✅")};
-function ligneCourse(c,bouton=""){return `<div class="ligne"><div><b>${c.depart} → ${c.arrivee}</b><br>
-<span class="muet">${c.type} • ${c.km} km • ${c.clientNom}${c.championNom?" • "+c.championNom:""}</span><br>
-<span class="badge">${c.statut}</span></div><div style="text-align:right"><b>${c.prix.toLocaleString()} F</b><br>${bouton}</div></div>`}
+function ligneCourse(c,bouton=""){return `<div class="ligne"><div><b>${c.depart||"Départ"} → ${c.arrivee||"Arrivée"}</b><br>
+<span class="muet">${c.type||c.vehicule||"moto"} • ${c.km||0} km • ${c.clientNom||""}${c.championNom?" • "+c.championNom:""}</span><br>
+<span class="badge">${c.statut}</span></div><div style="text-align:right"><b>${(c.prix||0).toLocaleString()} F</b><br>${bouton}</div></div>`}
 function lignePaiement(p){return `<div class="ligne"><span>${p.sens==="a_payer_champion"?"💸 À recevoir":"🧾 À payer"}<br>
 <span class="badge">${p.statut}</span></span><b>${p.montant.toLocaleString()} F</b></div>`}
-function conceptTexte(){if(profil.role==="admin")return "<h2>Bienvenue patron 👑</h2><p>Vous validez les clients après vérification de leurs documents, vous inscrivez vous-même les champions et les entreprises, vous suivez tous les portefeuilles, et vous clôturez le cycle tous les 28 jours.</p>";
+function conceptTexte(){if(profil.role==="admin")return "<h2>Bienvenue patron 👑</h2><p>Vous validez les clients après vérification de leurs documents, vous inscrivez vous-même les champions et les entreprises, vous suivez tous les portefeuilles, et vous clôturez le cycle tous les 28 jours. Utilisez les options en bas pour gérer la plateforme.</p>";
 if(profil.role==="champion")return "<h2>Bienvenue Champion 🏍️</h2><p>Passez en ligne pour recevoir des courses. Le client ne paie pas en cash : chaque course validée s'ajoute à votre portefeuille, payé à la clôture des 28 jours.</p>";
-if(profil.role==="employe")return "<h2>Bienvenue sur Speed ⚡</h2><p>Commandez sans payer sur le moment. Votre entreprise reçoit la facture à la clôture des 28 jours. Votre historique est dans votre compte.</p>";
-return "<h2>Bienvenue sur Speed ⚡</h2><p>Roulez sans payer sur le moment. Chaque course s'ajoute à votre portefeuille, dans la limite de votre plafond. Vous payez tout à la clôture des 28 jours. Distance et prix sont calculés automatiquement par la carte.</p>"}
+if(profil.role==="employe")return "<h2>Bienvenue sur Speed ⚡</h2><p>Commandez sans payer sur le moment. Votre entreprise reçoit la facture à la clôture des 28 jours.</p>";
+return "<h2>Bienvenue sur Speed ⚡</h2><p>Roulez sans payer sur le moment. Chaque course s'ajoute à votre portefeuille, dans la limite de votre plafond. Vous payez tout à la clôture des 28 jours. Distance et prix sont calculés automatiquement.</p>"}
 window.afficher=(recherche="")=>{if(!profil)return;$("uNom").textContent=profil.nom;
 $("uInfos").textContent=(profil.telephone||"")+" "+(profil.ville||"");
 $("uStatut").innerHTML=profil.statut==="valide"?'<span class="badge">✅ Compte actif</span>':'<span class="badge">⏳ '+profil.statut+"</span>";
 $("concept").innerHTML=conceptTexte();
 const client=["particulier","employe"].includes(profil.role);
-$("zoneClient").classList.toggle("cache",!client);
-$("zoneChampion").classList.toggle("cache",profil.role!=="champion");
-$("zoneAdmin").classList.toggle("cache",profil.role!=="admin");
-if(client){initMap();setTimeout(()=>map.invalidateSize(),300)}
+$("portefeuilleClient").classList.toggle("cache",!client);
+$("portefeuilleChampion").classList.toggle("cache",profil.role!=="champion");
+$("resumeAdmin").classList.toggle("cache",profil.role!=="admin");
+$("blocDispo").classList.toggle("cache",profil.role!=="champion");
 const d=detteDe(moi.uid);$("detteTxt").textContent=d.toLocaleString()+" F";
 $("plafondTxt").textContent=profil.role==="employe"?"Entreprise":(profil.plafond||0).toLocaleString()+" F";
 $("resteTxt").textContent=profil.role==="employe"?"-":Math.max(0,(profil.plafond||0)-d).toLocaleString()+" F";
 $("barreDette").style.width=(profil.plafond?Math.min(100,d/profil.plafond*100):0)+"%";
-$("mesCourses").innerHTML=courses.filter(c=>c.clientId===moi.uid).map(c=>ligneCourse(c,
-c.statut==="terminee"?`<button class="petit vert" onclick="validerCourse('${c.id}')">Valider la fin</button>`:"")).join("")||'<p class="muet">Aucune course.</p>';
-$("mesPaiements").innerHTML=paiements.filter(p=>p.userId===moi.uid).map(lignePaiement).join("")||'<p class="muet">Aucun paiement.</p>';
 $("gainsTxt").textContent=gainsDe(moi.uid).toLocaleString()+" F";
+$("detailPortefeuille").innerHTML=profil.role==="champion"
+?`<div class="ligne"><span>Gains du cycle</span><b>${gainsDe(moi.uid).toLocaleString()} F</b></div>
+<div class="ligne"><span>Courses validées</span><b>${courses.filter(c=>c.championId===moi.uid&&c.statut==="validee").length}</b></div>`
+:`<div class="ligne"><span>Dette du cycle</span><b>${d.toLocaleString()} F</b></div>
+<div class="ligne"><span>Plafond</span><b>${(profil.plafond||0).toLocaleString()} F</b></div>
+<div class="ligne"><span>Reste disponible</span><b>${Math.max(0,(profil.plafond||0)-d).toLocaleString()} F</b></div>
+<div class="ligne"><span>Dépôt</span><b>${(profil.depot||0).toLocaleString()} F</b></div>`;
+$("detailCompte").innerHTML=`<div class="ligne"><span>Nom</span><b>${profil.nom}</b></div>
+<div class="ligne"><span>Téléphone</span><b>${profil.telephone||"-"}</b></div>
+<div class="ligne"><span>Email</span><b>${profil.email||"-"}</b></div>
+<div class="ligne"><span>Ville</span><b>${profil.ville||"-"}</b></div>
+<div class="ligne"><span>Statut</span><b>${profil.statut}</b></div>`;
+const mes=profil.role==="champion"?courses.filter(c=>c.championId===moi.uid):courses.filter(c=>c.clientId===moi.uid);
+$("mesCourses").innerHTML=mes.map(c=>ligneCourse(c,
+c.statut==="terminee"&&profil.role!=="champion"?`<button class="petit vert" onclick="validerCourse('${c.id}')">Valider la fin</button>`:
+c.statut==="acceptee"&&profil.role==="champion"?`<button class="petit vert" onclick="terminer('${c.id}')">Terminer</button>`:"")).join("")||'<p class="muet">Aucune course.</p>';
+$("mesPaiements").innerHTML=paiements.filter(p=>p.userId===moi.uid).map(lignePaiement).join("")||'<p class="muet">Aucun paiement.</p>';
 $("coursesDispo").innerHTML=courses.filter(c=>c.statut==="en_attente"&&c.type===profil.vehicule)
 .map(c=>ligneCourse(c,`<button class="petit jaune" onclick="accepter('${c.id}')">Accepter</button>`)).join("")||'<p class="muet">Aucune course disponible.</p>';
-$("coursesChampion").innerHTML=courses.filter(c=>c.championId===moi.uid).map(c=>ligneCourse(c,
-c.statut==="acceptee"?`<button class="petit vert" onclick="terminer('${c.id}')">Terminer</button>`:"")).join("")||'<p class="muet">Aucune course.</p>';
-$("paiementsChampion").innerHTML=paiements.filter(p=>p.userId===moi.uid).map(lignePaiement).join("")||'<p class="muet">Aucun paiement.</p>';
 const valides=courses.filter(c=>["validee","a_payer"].includes(c.statut));
 $("statsAdmin").innerHTML=`
 <div class="stat">À encaisser<br><b>${valides.reduce((s,c)=>s+c.prix,0).toLocaleString()} F</b></div>
@@ -302,7 +347,7 @@ $("statsAdmin").innerHTML=`
 <div class="stat">Courses<br><b>${courses.length}</b></div>
 <div class="stat">Clients<br><b>${users.filter(u=>u.role==="particulier").length}</b></div>
 <div class="stat">En attente<br><b>${users.filter(u=>u.statut==="en_attente").length}</b></div>
-<div class="stat">Champions<br><b>${users.filter(u=>u.role==="champion").length}</b></div>
+<div class="stat">Champions en ligne<br><b>${users.filter(u=>u.role==="champion"&&u.enLigne).length}</b></div>
 <div class="stat">Entreprises<br><b>${entreprises.length}</b></div>`;
 $("attente").innerHTML=users.filter(u=>u.statut==="en_attente").map(u=>`<div class="carte"><b>${u.nom}</b><br>
 <span class="muet">${u.telephone} • ${u.ville} • ${u.profession||""} • plafond ${(u.plafond||0).toLocaleString()} F</span>
@@ -313,18 +358,22 @@ ${u.documents?.facture?`<div>🧾 Facture<img class="doc" src="${u.documents.fac
 <button class="rouge" onclick="bloquerUser('${u.id}')">Refuser</button></div>`).join("")||'<p class="muet">Personne en attente.</p>';
 $("listeClients").innerHTML=users.filter(u=>["particulier","employe"].includes(u.role)&&u.nom.toLowerCase().includes(recherche.toLowerCase()))
 .map(u=>`<div class="ligne"><div><b>${u.nom}</b> <span class="badge">${u.statut}</span><br>
-<span class="muet">👛 Dette ${detteDe(u.id).toLocaleString()} F / plafond ${(u.plafond||0).toLocaleString()} F</span></div>
+<span class="muet">${u.telephone||""} • 👛 ${detteDe(u.id).toLocaleString()} F / ${(u.plafond||0).toLocaleString()} F</span></div>
 <div><button class="petit" onclick="changerPlafond('${u.id}')">Plafond</button>
-<button class="petit rouge" onclick="bloquerUser('${u.id}')">Bloquer</button></div></div>`).join("");
+${u.statut==="bloque"?`<button class="petit vert" onclick="debloquerUser('${u.id}')">Débloquer</button>`
+:`<button class="petit rouge" onclick="bloquerUser('${u.id}')">Bloquer</button>`}</div></div>`).join("");
 $("listeChampions").innerHTML=users.filter(u=>u.role==="champion").map(u=>`<div class="ligne">
-<div><b>${u.nom}</b> ${u.enLigne?"🟢":"⚪"}<br><span class="muet">${u.vehicule} • ${u.plaque||""} • 👛 ${gainsDe(u.id).toLocaleString()} F</span></div>
-<button class="petit rouge" onclick="bloquerUser('${u.id}')">Bloquer</button></div>`).join("")||'<p class="muet">Aucun champion.</p>';
+<div><b>${u.nom}</b> ${u.enLigne?"🟢 En ligne":"⚪ Hors ligne"}<br>
+<span class="muet">${u.vehicule} • ${u.plaque||""} • ${u.telephone||""} • 👛 ${gainsDe(u.id).toLocaleString()} F</span></div>
+${u.statut==="bloque"?`<button class="petit vert" onclick="debloquerUser('${u.id}')">Débloquer</button>`
+:`<button class="petit rouge" onclick="bloquerUser('${u.id}')">Bloquer</button>`}</div>`).join("")||'<p class="muet">Aucun champion.</p>';
 $("empEntreprise").innerHTML=entreprises.map(en=>`<option value="${en.id}">${en.nom}</option>`).join("");
 $("entreprises").innerHTML=entreprises.map(en=>{const total=courses.filter(c=>c.entrepriseId===en.id&&c.statut!=="payee")
 .reduce((s,c)=>s+c.prix,0);return `<div class="ligne"><div><b>${en.nom}</b><br>
-<span class="muet">${users.filter(u=>u.entrepriseId===en.id).length} employés</span></div>
+<span class="muet">${users.filter(u=>u.entrepriseId===en.id).length} employés • ${en.telephone||""}</span></div>
 <span>👛 <b>${total.toLocaleString()} F</b> / ${(en.plafond||0).toLocaleString()} F</span></div>`}).join("");
-$("toutesCourses").innerHTML=courses.map(c=>ligneCourse(c)).join("")||'<p class="muet">Aucune course.</p>';
+const filtre=$("filtreCourse")?$("filtreCourse").value:"";
+$("toutesCourses").innerHTML=courses.filter(c=>!filtre||c.statut===filtre).map(c=>ligneCourse(c)).join("")||'<p class="muet">Aucune course.</p>';
 $("resumeCloture").innerHTML=`<div class="ligne"><span>Courses validées</span><b>${courses.filter(c=>c.statut==="validee").length}</b></div>
 <div class="ligne"><span>À encaisser</span><b>${courses.filter(c=>c.statut==="validee").reduce((s,c)=>s+c.prix,0).toLocaleString()} F</b></div>
 <div class="ligne"><span>Champions à payer</span><b>${courses.filter(c=>c.statut==="validee").reduce((s,c)=>s+c.gainChampion,0).toLocaleString()} F</b></div>
@@ -335,7 +384,7 @@ return `<div class="ligne"><div><b>${u?u.nom:p.userId}</b><br><span class="muet"
 onAuthStateChanged(auth,async user=>{moi=user;if(!user)return voir("accueil");
 const snap=await getDoc(doc(db,"users",user.uid));
 if(!snap.exists()){msg("Profil introuvable dans users");return}
-profil=snap.data();voir("app");afficher()});
+profil=snap.data();voir("app");construireNav();afficher()});
 onSnapshot(collection(db,"users"),s=>{users=s.docs.map(d=>({id:d.id,...d.data()}));afficher()});
 onSnapshot(collection(db,"courses"),s=>{courses=s.docs.map(d=>({id:d.id,...d.data()}));afficher()});
 onSnapshot(collection(db,"entreprises"),s=>{entreprises=s.docs.map(d=>({id:d.id,...d.data()}));afficher()});
