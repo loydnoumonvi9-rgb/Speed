@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="110" fill="#0b2a6b"/>
-  <path d="M300 40 L130 300 L235 300 L195 472 L390 205 L275 205 Z" fill="#ffd400"/>
-  <text x="256" y="468" font-family="Arial, sans-serif" font-size="54" font-weight="bold" fill="#ffffff" text-anchor="middle">SPEED</text>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1f5c"/>
+      <stop offset="100%" stop-color="#1d63ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <path d="M312 76L138 282h104l-42 154 174-206H270l42-154z" fill="#ffd000"/>
+  <path d="M92 396c72 34 224 38 332-12" fill="none" stroke="#ffd000" stroke-width="26" stroke-linecap="round" opacity="0.9"/>
 </svg>
