@@ -8,63 +8,76 @@
 <style>
 *{box-sizing:border-box;font-family:system-ui,Arial,sans-serif}
 html,body{overflow-x:hidden;max-width:100%}
-body{margin:0;background:#e9eef6;color:#0f172a}
-.hero{background:radial-gradient(circle at 85% 15%,#ffc40055,transparent 35%),linear-gradient(160deg,#050f2e,#0b2a6b 55%,#1256d6);color:#fff;padding:46px 22px 38px;text-align:center;border-radius:0 0 34px 34px;box-shadow:0 14px 34px rgba(5,15,46,.35)}
-.logo{font-size:58px;font-weight:900;font-style:italic;letter-spacing:-2px}.logo span{color:#ffc400}
-.slogan{font-size:19px;font-weight:700}.moto{font-size:76px;margin:18px 0 4px}
-main{max-width:680px;margin:auto;padding:18px 14px 110px}
-.carte{background:#fff;border-radius:24px;padding:22px;margin-bottom:16px;box-shadow:0 10px 30px rgba(11,42,107,.12)}
-h2{color:#0b2a6b;margin:4px 0 14px;font-size:22px}
-input,select{width:100%;padding:16px;margin:7px 0;border:1.5px solid #dbe3ef;border-radius:16px;font-size:16px;background:#fbfdff}
-button{width:100%;padding:17px;margin:8px 0;border:0;border-radius:16px;background:linear-gradient(135deg,#0b2a6b,#1256d6);color:#fff;font-size:16px;font-weight:900;cursor:pointer}
+body{margin:0;background:#f6f8fc;color:#0a0a0a}
+.topbar{background:#fff;padding:18px 20px 10px;text-align:center}
+.logo{font-size:44px;font-weight:900;font-style:italic;letter-spacing:-2px;color:#0b2a6b}
+.logo span{color:#ffc400}
+.slogan{font-weight:800;color:#0a0a0a;font-size:17px}
+.illustration{margin:16px;border-radius:26px;padding:34px 18px;text-align:center;color:#fff;
+background:linear-gradient(180deg,#7ec8ff 0%,#bfe6ff 45%,#0b2a6b 46%,#1256d6 100%);box-shadow:0 14px 34px rgba(11,42,107,.25)}
+.illustration .ville{font-size:34px;letter-spacing:4px}
+.illustration .moto{font-size:92px;margin:8px 0;filter:drop-shadow(0 14px 14px rgba(0,0,0,.35))}
+.illustration .route{height:10px;background:repeating-linear-gradient(90deg,#ffc400 0 34px,transparent 34px 58px);border-radius:99px;margin-top:14px}
+main{max-width:680px;margin:auto;padding:14px 14px 115px}
+.carte{background:#fff;border-radius:22px;padding:20px;margin-bottom:14px;box-shadow:0 6px 22px rgba(11,42,107,.09);border:1px solid #edf1f7}
+h2{color:#0b2a6b;margin:4px 0 14px;font-size:21px}
+input,select{width:100%;padding:16px;margin:7px 0;border:1.5px solid #e2e8f0;border-radius:16px;font-size:16px;background:#fff}
+input:focus,select:focus{outline:3px solid #ffc40055;border-color:#1256d6}
+button{width:100%;padding:16px;margin:7px 0;border:0;border-radius:16px;background:#0b2a6b;color:#fff;font-size:16px;font-weight:900;cursor:pointer}
 button:active{transform:scale(.98)}
-.jaune{background:linear-gradient(135deg,#ffd84d,#ffc400);color:#000}
+.jaune{background:#ffc400;color:#000}
 .blanc{background:#fff;color:#0b2a6b;border:2px solid #0b2a6b}
 .rouge{background:#dc2626}.vert{background:#16a34a}.petit{width:auto;padding:10px 13px;font-size:14px}
 .cache{display:none!important}.muet{color:#64748b;font-size:14px}
-.ligne{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid #e8eef7;flex-wrap:wrap}
+.ligne{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid #eef2f7;flex-wrap:wrap}
 .ligne>*{min-width:0;overflow-wrap:anywhere}
-.portefeuille{background:radial-gradient(circle at 90% 0%,#ffc40066,transparent 38%),linear-gradient(135deg,#050f2e,#0b2a6b 55%,#1256d6);color:#fff;border-radius:26px;padding:24px;margin-bottom:16px;box-shadow:0 16px 36px rgba(11,42,107,.40)}
-.portefeuille .solde{font-size:42px;font-weight:900;color:#ffc400}
-.barre{height:12px;background:#ffffff40;border-radius:99px;overflow:hidden;margin:12px 0}
+.portefeuille{background:linear-gradient(135deg,#0b2a6b,#1256d6);color:#fff;border-radius:24px;padding:22px;margin-bottom:14px;box-shadow:0 14px 32px rgba(11,42,107,.35)}
+.portefeuille .solde{font-size:40px;font-weight:900;color:#ffc400}
+.barre{height:11px;background:#ffffff40;border-radius:99px;overflow:hidden;margin:11px 0}
 .barre div{height:100%;background:#ffc400;border-radius:99px}
 .grille{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mini{background:#ffffff22;border:1px solid #ffffff33;border-radius:16px;padding:13px}.mini b{font-size:20px}
-.choix{display:flex;gap:10px}.choix button{background:#eef2f7;color:#0f172a;border:2px solid transparent}
+.mini{background:#ffffff22;border:1px solid #ffffff33;border-radius:15px;padding:12px}.mini b{font-size:19px}
+.choix{display:flex;gap:10px}
+.choix button{background:#fff;color:#0a0a0a;border:2px solid #e2e8f0;box-shadow:0 4px 14px rgba(11,42,107,.08)}
 .choix button.actif{background:#fff8db;border-color:#ffc400}
 .badge{background:#fef3c7;color:#92400e;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:900}
-#map{height:420px;border-radius:24px;margin-bottom:16px;z-index:1;border:4px solid #fff;box-shadow:0 12px 32px rgba(11,42,107,.22)}
+#map{height:430px;border-radius:24px;margin-bottom:0;z-index:1;border:4px solid #fff;box-shadow:0 10px 28px rgba(11,42,107,.18)}
+.panneau{margin-top:-26px;position:relative;z-index:2;border-radius:26px 26px 22px 22px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.stat{background:linear-gradient(145deg,#eaf1ff,#fff);border-radius:18px;padding:16px}.stat b{font-size:23px;color:#0b2a6b}
-nav{position:fixed;left:10px;right:10px;bottom:10px;background:#050f2e;border-radius:24px;display:flex;padding:8px;z-index:60;box-shadow:0 14px 36px rgba(0,0,0,.40)}
-nav button{flex:1;margin:0 3px;padding:10px 2px;font-size:11px;background:transparent;color:#c7d7f5;border-radius:16px;line-height:1.5}
-nav button .ico{font-size:21px;display:block}
-nav button.actif{background:#ffc400;color:#000}
+.stat{background:#fff;border:1px solid #edf1f7;border-radius:18px;padding:16px;box-shadow:0 5px 16px rgba(11,42,107,.07)}
+.stat b{font-size:23px;color:#0b2a6b}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;padding:9px 8px 13px;z-index:60;box-shadow:0 -6px 26px rgba(11,42,107,.16);border-top:1px solid #edf1f7}
+nav button{flex:1;margin:0 3px;padding:8px 2px;font-size:11px;background:transparent;color:#64748b;border-radius:16px;line-height:1.45}
+nav button .ico{font-size:22px;display:block}
+nav button.actif{background:#fff3bf;color:#0b2a6b}
 #msg{position:fixed;top:12px;left:12px;right:12px;z-index:99;background:#000;color:#fff;padding:15px;border-radius:16px;text-align:center;font-weight:800}
-.resultat{padding:14px;border-bottom:1px solid #e8eef7;cursor:pointer}
+.resultat{padding:14px;border-bottom:1px solid #eef2f7;cursor:pointer}
 .doc{width:100%;border-radius:16px;margin:7px 0}
 .menuGrille{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.menuGrille button{background:#fff;color:#0b2a6b;border:2px solid #e2e8f0;padding:20px 8px;font-size:15px}
+.menuGrille button{background:#fff;color:#0b2a6b;border:1.5px solid #e2e8f0;padding:20px 8px;font-size:15px;box-shadow:0 5px 16px rgba(11,42,107,.07)}
 .menuGrille .ico{font-size:30px;display:block;margin-bottom:6px}
 </style></head><body>
 <div id="msg" class="cache"></div>
 
-<section id="accueil"><div class="hero">
-<div class="logo">SPEED<span>⚡</span></div><div class="slogan">Vos courses à crédit</div><div class="moto">🏍️💨</div>
-</div><main><div class="carte">
+<section id="accueil">
+<div class="topbar"><div class="logo">SPEED<span>⚡</span></div><div class="slogan">Vos courses à crédit</div></div>
+<div class="illustration"><div class="ville">🏙️ 🌴 🏢</div><div class="moto">🏍️</div><div class="route"></div></div>
+<main><div class="carte">
 <button class="jaune" id="btnInstall">📲 Télécharger Speed</button>
 <button onclick="voir('connexion')">Se connecter</button>
 <button class="blanc" onclick="voir('inscription');etape(1)">Créer un compte</button>
 </div></main></section>
 
-<section id="connexion" class="cache"><div class="hero"><div class="logo">SPEED<span>⚡</span></div><div class="slogan">Vos courses à crédit</div></div>
+<section id="connexion" class="cache">
+<div class="topbar"><div class="logo">SPEED<span>⚡</span></div><div class="slogan">Vos courses à crédit</div></div>
 <main><div class="carte"><h2>Bon retour 👋</h2>
 <input id="cEmail" type="email" placeholder="Email"><input id="cPass" type="password" placeholder="Mot de passe">
 <button onclick="connecter()">Se connecter</button>
 <button class="blanc" onclick="oubli()">Mot de passe oublié</button>
 <button class="blanc" onclick="voir('accueil')">Retour</button></div></main></section>
 
-<section id="inscription" class="cache"><div class="hero"><div class="logo">SPEED<span>⚡</span></div><div class="slogan">Vos courses à crédit</div></div>
+<section id="inscription" class="cache">
+<div class="topbar"><div class="logo">SPEED<span>⚡</span></div><div class="slogan">Vos courses à crédit</div></div>
 <main><div class="carte"><div class="muet" id="etapeTxt"></div>
 <div class="etape" data-e="1"><h2>Vos informations</h2>
 <input id="iNom" placeholder="Nom complet"><input id="iTel" placeholder="Téléphone +228...">
@@ -85,7 +98,9 @@ nav button.actif{background:#ffc400;color:#000}
 <button class="jaune" id="btnSuivant" onclick="suivantEtape()">Suivant</button>
 <button class="blanc" onclick="voir('accueil')">Annuler</button></div></main></section>
 
-<section id="app" class="cache"><main>
+<section id="app" class="cache">
+<div class="topbar"><div class="logo" style="font-size:34px">SPEED<span>⚡</span></div></div>
+<main>
 <div class="carte"><div class="ligne"><div><b id="uNom" style="font-size:19px"></b><br><span class="muet" id="uInfos"></span></div>
 <button class="petit rouge" onclick="deconnecter()">Sortir</button></div><div id="uStatut"></div></div>
 
@@ -115,7 +130,7 @@ nav button.actif{background:#ffc400;color:#000}
 
 <div class="page cache" data-page="carte">
 <div id="map"></div>
-<div class="carte"><h2>Où allez-vous ?</h2>
+<div class="carte panneau"><h2>Où allez-vous ?</h2>
 <input id="recherche" placeholder="🔎 Rechercher un lieu à Lomé..." oninput="chercher(this.value)">
 <div id="resultats"></div><div class="muet">Ou touchez la destination directement sur la carte.</div>
 <div class="ligne"><span>📍 Départ</span><b id="departTxt">Localisation...</b></div>
@@ -135,7 +150,6 @@ nav button.actif{background:#ffc400;color:#000}
 <h2>💳 Mes paiements</h2><div id="mesPaiements"></div></div></div>
 
 <div class="page cache" data-page="validations"><div class="carte"><h2>✅ En attente de validation</h2><div id="attente"></div></div></div>
-
 <div class="page cache" data-page="clients"><div class="carte"><h2>👥 Clients et portefeuilles</h2>
 <input placeholder="🔎 Rechercher un client..." oninput="afficher(this.value)"><div id="listeClients"></div></div></div>
 
